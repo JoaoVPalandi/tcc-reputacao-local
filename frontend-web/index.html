@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acesso do Gestor | Gestão de Reputação Local</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="marca">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l7.1-1.01L12 2z" />
+        </svg>
+        <div>
+          Reputação Local
+          <span class="marca-sub">Gestão de Prova Social e Ouvidoria</span>
+        </div>
+      </div>
+      <a class="btn btn-outline-light btn-sm" href="avaliar.html?empresa=1">
+        Abrir Tela Pública de Avaliação
+      </a>
+    </div>
+  </header>
+
+  <main class="auth-layout">
+    <section class="auth-grid">
+      <div class="auth-info">
+        <span class="auth-etiqueta">Painel B2B</span>
+        <h1>Acompanhamento de NPS e Reputação Online</h1>
+        <p>
+          Acesse o painel administrativo para monitorar a satisfação dos clientes,
+          acompanhar o índice NPS e tratar manifestações internas antes que se tornem
+          críticas públicas.
+        </p>
+        <ul class="auth-lista">
+          <li>Promotores (notas 4 e 5) direcionados ao Google Meu Negócio.</li>
+          <li>Detratores (notas 1, 2 e 3) retidos na ouvidoria interna privada.</li>
+          <li>Link rápido para disparo pós-atendimento via WhatsApp.</li>
+        </ul>
+      </div>
+
+      <div class="card auth-card">
+        <h2 class="card-titulo">Entrar no Painel</h2>
+        <p class="card-subtitulo">Informe suas credenciais de acesso corporativo.</p>
+
+        <div id="alerta-login" class="alert alert-erro oculto" role="alert"></div>
+
+        <form id="form-login" class="auth-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="email">E-mail corporativo</label>
+            <input
+              class="input"
+              type="email"
+              id="email"
+              name="email"
+              placeholder="admin@sorrisopleno.com.br"
+              autocomplete="email"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="senha">Senha</label>
+            <input
+              class="input"
+              type="password"
+              id="senha"
+              name="senha"
+              placeholder="Digite sua senha"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+
+          <button id="btn-entrar" class="btn btn-primary auth-submit" type="submit">
+            Acessar Dashboard
+          </button>
+        </form>
+
+        <div class="auth-demo">
+          <strong>Ambiente de demonstração (seed):</strong>
+          <div>E-mail: <code>admin@sorrisopleno.com.br</code></div>
+          <div>Senha: <code>admin123</code></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

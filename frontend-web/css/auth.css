@@ -1,0 +1,93 @@
+/* ============================================================================
+   Estilos da Tela de Login (index.html)
+   ============================================================================ */
+
+.auth-layout {
+  min-height: calc(100vh - 60px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+}
+
+.auth-grid {
+  width: 100%;
+  max-width: 920px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.auth-etiqueta {
+  display: inline-block;
+  padding: 3px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cor-cabecalho);
+  background-color: #E2E8F0;
+  border-radius: var(--raio-padrao);
+  margin-bottom: 12px;
+}
+
+.auth-info h1 {
+  margin: 0 0 12px 0;
+  font-size: 26px;
+  line-height: 1.25;
+  color: var(--cor-texto);
+}
+
+.auth-info p {
+  margin: 0 0 16px 0;
+  color: var(--cor-texto-secundario);
+}
+
+.auth-lista {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--cor-texto-secundario);
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.auth-card {
+  padding: 24px;
+}
+
+.auth-form {
+  margin-top: 18px;
+}
+
+.auth-submit {
+  width: 100%;
+  margin-top: 6px;
+}
+
+.auth-demo {
+  margin-top: 18px;
+  padding: 12px;
+  background-color: var(--cor-superficie-alt);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-padrao);
+  font-size: 12.5px;
+  color: var(--cor-texto-secundario);
+  display: grid;
+  gap: 3px;
+}
+
+.auth-demo code {
+  font-family: Consolas, "Courier New", monospace;
+  color: var(--cor-texto);
+}
+
+@media (max-width: 780px) {
+  .auth-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .auth-info h1 {
+    font-size: 22px;
+  }
+}

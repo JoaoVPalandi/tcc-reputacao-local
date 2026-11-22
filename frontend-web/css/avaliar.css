@@ -1,0 +1,212 @@
+/* ============================================================================
+   Estilos da Tela Pública de Avaliação Mobile-First (avaliar.html)
+   ============================================================================ */
+
+.avaliacao-topbar {
+  max-width: 560px;
+}
+
+.avaliacao-main {
+  padding: 28px 16px 48px;
+  display: flex;
+  justify-content: center;
+}
+
+.avaliacao-card {
+  width: 100%;
+  max-width: 520px;
+  padding: 24px;
+}
+
+.avaliacao-titulo {
+  margin: 0 0 6px 0;
+  font-size: 22px;
+  line-height: 1.25;
+  color: var(--cor-texto);
+}
+
+.avaliacao-descricao {
+  margin: 0 0 20px 0;
+  font-size: 14px;
+  color: var(--cor-texto-secundario);
+}
+
+.opcional {
+  font-weight: 400;
+  color: var(--cor-texto-suave);
+}
+
+/* Grade das 5 estrelas */
+.estrelas-bloco {
+  display: grid;
+  gap: 10px;
+}
+
+.estrelas-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.estrela-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 68px;
+  padding: 10px 4px;
+  background-color: var(--cor-superficie-alt);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-padrao);
+  color: var(--cor-estrela-inativa);
+  cursor: pointer;
+  transition: border-color 0.12s ease, background-color 0.12s ease, color 0.12s ease;
+}
+
+.estrela-btn svg {
+  width: 28px;
+  height: 28px;
+}
+
+.estrela-numero {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cor-texto-secundario);
+  font-variant-numeric: tabular-nums;
+}
+
+.estrela-btn:hover,
+.estrela-btn.ativa {
+  border-color: #F59E0B;
+  background-color: #FFFBEB;
+  color: var(--cor-estrela);
+}
+
+.estrela-btn.selecionada {
+  border-color: #B45309;
+  box-shadow: inset 0 0 0 1px #B45309;
+}
+
+.estrelas-legenda {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--cor-texto-suave);
+}
+
+.legenda-status {
+  font-weight: 600;
+  color: var(--cor-texto);
+}
+
+/* Ouvidoria Interna */
+.ouvidoria-form {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--cor-borda);
+}
+
+.ouvidoria-aviso {
+  padding: 12px 14px;
+  background-color: var(--cor-superficie-alt);
+  border-left: 3px solid var(--cor-cabecalho);
+  border-radius: 0 var(--raio-padrao) var(--raio-padrao) 0;
+  margin-bottom: 16px;
+}
+
+.ouvidoria-aviso strong {
+  display: block;
+  font-size: 14px;
+  color: var(--cor-texto);
+  margin-bottom: 4px;
+}
+
+.ouvidoria-aviso p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--cor-texto-secundario);
+}
+
+.ouvidoria-campos-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.btn-bloco {
+  width: 100%;
+}
+
+/* Telas de Resultado */
+.resultado-bloco {
+  text-align: center;
+  padding: 12px 4px;
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+}
+
+.resultado-bloco h2 {
+  margin: 0;
+  font-size: 20px;
+  color: var(--cor-texto);
+}
+
+.resultado-bloco p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--cor-texto-secundario);
+  max-width: 420px;
+}
+
+.resultado-icone {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--raio-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+}
+
+.resultado-icone.sucesso {
+  background-color: var(--cor-sucesso-fundo);
+  border-color: var(--cor-sucesso-borda);
+  color: var(--cor-sucesso-texto);
+}
+
+.resultado-icone.neutro {
+  background-color: #EFF6FF;
+  border-color: #BFDBFE;
+  color: var(--cor-primaria);
+}
+
+.protocolo-caixa {
+  width: 100%;
+  padding: 12px;
+  background-color: var(--cor-superficie-alt);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-padrao);
+  font-size: 13.5px;
+  color: var(--cor-texto-secundario);
+}
+
+@media (max-width: 520px) {
+  .avaliacao-card {
+    padding: 18px;
+  }
+
+  .ouvidoria-campos-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .estrelas-legenda {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+}

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avaliação de Atendimento</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/avaliar.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container avaliacao-topbar">
+      <div class="marca">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l7.1-1.01L12 2z" />
+        </svg>
+        <div>
+          <span id="nome-empresa-topo">Carregando empresa...</span>
+          <span id="subtitulo-campanha" class="marca-sub">Pesquisa rápida de satisfação</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="avaliacao-main">
+    <section class="card avaliacao-card">
+      <div id="alerta-avaliar" class="alert alert-erro oculto" role="alert"></div>
+
+      <!-- Etapa 1: Seleção da Nota (1 a 5 estrelas) -->
+      <div id="bloco-coleta">
+        <h1 class="avaliacao-titulo">Como foi o seu atendimento?</h1>
+        <p class="avaliacao-descricao">
+          Sua opinião leva menos de 30 segundos e nos ajuda a melhorar continuamente.
+        </p>
+
+        <div id="grupo-profissional" class="form-group oculto">
+          <label class="form-label" for="select-profissional">
+            Com quem você foi atendido? <span class="opcional">(opcional)</span>
+          </label>
+          <select id="select-profissional" class="select">
+            <option value="">Atendimento geral / Não informar</option>
+          </select>
+        </div>
+
+        <div class="estrelas-bloco">
+          <span class="form-label">Selecione uma nota de 1 a 5:</span>
+          <div id="grade-estrelas" class="estrelas-grid" role="radiogroup" aria-label="Nota de 1 a 5 estrelas">
+            <!-- Botões gerados dinamicamente ou estáticos para toque rápido -->
+            <button type="button" class="estrela-btn" data-nota="1" aria-label="Nota 1 de 5 - Muito ruim">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l7.1-1.01L12 2z" />
+              </svg>
+              <span class="estrela-numero">1</span>
+            </button>
+
+            <button type="button" class="estrela-btn" data-nota="2" aria-label="Nota 2 de 5 - Ruim">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l7.1-1.01L12 2z" />
+              </svg>
+              <span class="estrela-numero">2</span>
+            </button>
+
+            <button type="button" class="estrela-btn" data-nota="3" aria-label="Nota 3 de 5 - Regular">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l7.1-1.01L12 2z" />
+              </svg>
+              <span class="estrela-numero">3</span>
+            </button>
+
+            <button type="button" class="estrela-btn" data-nota="4" aria-label="Nota 4 de 5 - Bom">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l7.1-1.01L12 2z" />
+              </svg>
+              <span class="estrela-numero">4</span>
+            </button>
+
+            <button type="button" class="estrela-btn" data-nota="5" aria-label="Nota 5 de 5 - Excelente">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l7.1-1.01L12 2z" />
+              </svg>
+              <span class="estrela-numero">5</span>
+            </button>
+          </div>
+          <div class="estrelas-legenda">
+            <span>1 — Muito insatisfeito</span>
+            <span id="legenda-nota-selecionada" class="legenda-status">Toque em uma estrela</span>
+            <span>5 — Excelente</span>
+          </div>
+        </div>
+
+        <!-- Etapa 2A: Formulário de Ouvidoria Interna (exibido para notas 1, 2 ou 3) -->
+        <form id="form-ouvidoria" class="ouvidoria-form oculto" novalidate>
+          <div class="ouvidoria-aviso">
+            <strong>Canal Direto com a Gestão</strong>
+            <p>
+              Lamentamos que sua experiência não tenha sido excelente. Conte o que aconteceu
+              para que nossa equipe possa resolver diretamente com você.
+            </p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="comentario-interno">
+              O que podemos melhorar no atendimento?
+            </label>
+            <textarea
+              class="textarea"
+              id="comentario-interno"
+              rows="4"
+              placeholder="Descreva brevemente o ocorrido..."
+              required
+            ></textarea>
+          </div>
+
+          <div class="ouvidoria-campos-grid">
+            <div class="form-group">
+              <label class="form-label" for="nome-cliente">
+                Seu nome <span class="opcional">(opcional)</span>
+              </label>
+              <input class="input" type="text" id="nome-cliente" placeholder="Ex.: João Silva" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="telefone-cliente">
+                Telefone / WhatsApp <span class="opcional">(opcional)</span>
+              </label>
+              <input
+                class="input"
+                type="tel"
+                id="telefone-cliente"
+                placeholder="(11) 99999-8888"
+                inputmode="numeric"
+              />
+            </div>
+          </div>
+
+          <button id="btn-enviar-ouvidoria" class="btn btn-primary btn-bloco" type="submit">
+            Enviar Relato para a Gestão
+          </button>
+        </form>
+      </div>
+
+      <!-- Etapa 2B: Tela de Redirecionamento para Promotores (notas 4 ou 5) -->
+      <div id="bloco-promotor" class="resultado-bloco oculto">
+        <div class="resultado-icone sucesso" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+        </div>
+        <h2>Muito obrigado pela sua avaliação!</h2>
+        <p id="mensagem-promotor">
+          Ficamos felizes com o seu retorno positivo. Você será direcionado para publicar
+          sua avaliação no Google em <strong id="contador-google" class="tabular">3</strong> segundos.
+        </p>
+        <a
+          id="btn-ir-google"
+          class="btn btn-primary btn-bloco"
+          href="#"
+          rel="noopener"
+        >
+          Avaliar no Google agora
+        </a>
+        <p class="form-ajuda">
+          Se o redirecionamento automático não iniciar, clique no botão acima.
+        </p>
+      </div>
+
+      <!-- Etapa 2C: Tela de Confirmação da Ouvidoria (após envio de nota 1, 2 ou 3) -->
+      <div id="bloco-ouvidoria-concluida" class="resultado-bloco oculto">
+        <div class="resultado-icone neutro" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+        </div>
+        <h2>Manifestação registrada</h2>
+        <p id="mensagem-ouvidoria-final">
+          Seu relato foi encaminhado diretamente para a coordenação responsável.
+        </p>
+        <div class="protocolo-caixa tabular">
+          Protocolo de atendimento interno: <strong id="numero-protocolo">#--</strong>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/avaliar.js"></script>
+</body>
+</html>

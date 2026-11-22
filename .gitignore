@@ -1,0 +1,28 @@
+# Ambientes virtuais e caches Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Banco local de fallback e variáveis de ambiente
+*.db
+.env
+backend/.env
+
+# Logs e arquivos de sistema
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+
+
+# APrecentação em Pdf
+
+*.pdf

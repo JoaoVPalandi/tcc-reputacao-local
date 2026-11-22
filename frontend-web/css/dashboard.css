@@ -1,0 +1,291 @@
+/* ============================================================================
+   Estilos do Painel do Gestor (dashboard.html)
+   ============================================================================ */
+
+.topbar-acoes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dashboard-main {
+  padding-top: 24px;
+  padding-bottom: 40px;
+  display: grid;
+  gap: 20px;
+}
+
+/* Grade de KPIs */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.kpi-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 18px;
+}
+
+.kpi-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.kpi-rotulo {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cor-texto-secundario);
+}
+
+.kpi-valor {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--cor-texto);
+}
+
+.kpi-unidade {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--cor-texto-suave);
+}
+
+.kpi-rodape {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 12px;
+  font-size: 12.5px;
+  color: var(--cor-texto-secundario);
+  border-top: 1px solid #EEF2F6;
+  padding-top: 10px;
+}
+
+/* Barras horizontais de distribuição (1 a 5 estrelas) */
+.distribuicao-lista {
+  display: grid;
+  gap: 6px;
+}
+
+.dist-linha {
+  display: grid;
+  grid-template-columns: 36px 1fr 28px;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--cor-texto-secundario);
+}
+
+.dist-trilha {
+  height: 8px;
+  background-color: #E5E7EB;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.dist-barra {
+  height: 100%;
+  background-color: var(--cor-cabecalho);
+  border-radius: 2px;
+  transition: width 0.2s ease;
+}
+
+.dist-barra.positiva {
+  background-color: #166534;
+}
+
+.dist-barra.negativa {
+  background-color: #B91C1C;
+}
+
+.dist-qtd {
+  text-align: right;
+  font-weight: 600;
+  color: var(--cor-texto);
+}
+
+/* Seção principal + WhatsApp */
+.conteudo-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.painel-tabela {
+  padding: 20px;
+}
+
+.secao-cabecalho {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.filtros-grupo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.filtro-btn {
+  padding: 6px 12px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cor-texto-secundario);
+  background-color: var(--cor-superficie-alt);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-padrao);
+  cursor: pointer;
+}
+
+.filtro-btn:hover {
+  background-color: #E5E7EB;
+}
+
+.filtro-btn.ativo {
+  background-color: var(--cor-cabecalho);
+  border-color: var(--cor-cabecalho);
+  color: #FFFFFF;
+}
+
+/* Tabela de feedbacks */
+.tabela-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-padrao);
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  text-align: left;
+}
+
+.tabela th {
+  background-color: var(--cor-superficie-alt);
+  color: var(--cor-texto-secundario);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--cor-borda);
+  white-space: nowrap;
+}
+
+.tabela td {
+  padding: 12px;
+  border-bottom: 1px solid #EEF2F6;
+  vertical-align: top;
+  color: var(--cor-texto);
+}
+
+.tabela tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tabela tbody tr:hover {
+  background-color: #FAFBFD;
+}
+
+.tabela-vazia {
+  text-align: center;
+  padding: 28px 16px !important;
+  color: var(--cor-texto-suave) !important;
+}
+
+.nota-pilula {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  font-weight: 700;
+  font-size: 12.5px;
+  border-radius: var(--raio-padrao);
+  background-color: var(--cor-aviso-fundo);
+  color: var(--cor-aviso-texto);
+  border: 1px solid var(--cor-aviso-borda);
+}
+
+.celula-cliente-nome {
+  font-weight: 600;
+  display: block;
+}
+
+.celula-sub {
+  font-size: 12px;
+  color: var(--cor-texto-suave);
+  display: block;
+  margin-top: 2px;
+}
+
+.celula-relato {
+  min-width: 210px;
+  max-width: 320px;
+  line-height: 1.45;
+}
+
+/* Gerador WhatsApp */
+.whatsapp-form {
+  margin-top: 16px;
+}
+
+.whatsapp-acoes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.link-preview {
+  padding: 10px 12px;
+  background-color: var(--cor-superficie-alt);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-padrao);
+  font-size: 12px;
+}
+
+.link-preview-rotulo {
+  display: block;
+  color: var(--cor-texto-secundario);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.link-preview code {
+  display: block;
+  word-break: break-all;
+  font-family: Consolas, "Courier New", monospace;
+  color: var(--cor-texto);
+}
+
+@media (max-width: 1060px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .conteudo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+}
