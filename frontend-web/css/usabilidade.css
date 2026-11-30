@@ -1,0 +1,217 @@
+/* ============================================================================
+   Estilos da Pesquisa de Usabilidade (usabilidade.html)
+   Segue exatamente o design sóbrio e corporativo definido em base.css
+   ============================================================================ */
+
+.usab-main {
+  padding-top: 24px;
+  padding-bottom: 44px;
+  display: grid;
+  gap: 20px;
+}
+
+.usab-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.usab-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.usab-grid-3 {
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr 0.9fr;
+  gap: 12px;
+}
+
+.escala-bloco {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.escala-item {
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-padrao);
+  padding: 12px 14px;
+  background-color: var(--cor-superficie-alt);
+}
+
+.escala-pergunta {
+  margin: 0 0 10px 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--cor-texto);
+}
+
+.escala-opcoes {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.escala-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 6px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-padrao);
+  background-color: var(--cor-superficie);
+  color: var(--cor-texto);
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.escala-btn:hover {
+  border-color: var(--cor-primaria);
+}
+
+.escala-btn.ativa {
+  background-color: var(--cor-primaria);
+  border-color: var(--cor-primaria);
+  color: #FFFFFF;
+}
+
+.escala-num {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.escala-rotulo {
+  font-size: 10.5px;
+  opacity: 0.85;
+}
+
+/* Painel lateral de Resumo */
+.usab-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0 18px 0;
+}
+
+.usab-kpi {
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-padrao);
+  background-color: var(--cor-superficie-alt);
+  padding: 12px;
+}
+
+.usab-kpi-rotulo {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--cor-texto-secundario);
+  margin-bottom: 4px;
+}
+
+.usab-kpi-valor {
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--cor-texto);
+}
+
+.usab-barras {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.usab-barra-linha {
+  display: grid;
+  gap: 4px;
+}
+
+.usab-barra-topo {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--cor-texto-secundario);
+}
+
+.usab-barra-trilha {
+  height: 9px;
+  background-color: #E5E7EB;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.usab-barra-preenchida {
+  height: 100%;
+  background-color: var(--cor-primaria);
+  border-radius: 4px;
+  transition: width 0.2s ease;
+}
+
+.usab-acoes-resumo {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.usab-lista {
+  display: grid;
+  gap: 10px;
+}
+
+.usab-resposta-card {
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-padrao);
+  padding: 12px;
+  background-color: var(--cor-superficie-alt);
+  display: grid;
+  gap: 6px;
+}
+
+.usab-resposta-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.usab-resposta-meta {
+  font-size: 12px;
+  color: var(--cor-texto-secundario);
+}
+
+.usab-resposta-texto {
+  font-size: 13px;
+  color: var(--cor-texto);
+  margin: 0;
+}
+
+.usab-vazio {
+  text-align: center;
+  padding: 20px 12px;
+  font-size: 13px;
+  color: var(--cor-texto-suave);
+  border: 1px dashed var(--cor-borda);
+  border-radius: var(--raio-padrao);
+}
+
+@media (max-width: 960px) {
+  .usab-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .usab-grid-2,
+  .usab-grid-3,
+  .usab-kpis {
+    grid-template-columns: 1fr;
+  }
+}

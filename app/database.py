@@ -7,18 +7,30 @@ from sqlalchemy.orm import declarative_base, sessionmaker
 
 load_dotenv()
 
+DB_ENGINE = getenv("DB_ENGINE", "sqlite").strip().lower()
 DB_USER = getenv("DB_USER", "root")
 DB_PSWD = getenv("DB_PSWD", "root")
 DB_HOST = getenv("DB_HOST", "localhost")
 DB_NAME = getenv("DB_NAME", "reputacao_local_db")
 
 
+def _criar_engine_sqlite():
+    """Cria a engine do banco local SQLite (reputacao_local.db)."""
+    return create_engine(
+        "sqlite:///./reputacao_local.db",
+        connect_args={"check_same_thread": False},
+    )
+
+
 def criar_engine():
     """
-    Tenta conectar no MySQL configurado no .env.
-    Caso o MySQL Server não esteja ligado na máquina, ativa automaticamente
-    um banco local SQLite (reputacao_local.db) para não travar a execução.
+    Usa o banco local SQLite (reputacao_local.db) por padrão.
+    Quando DB_ENGINE=mysql estiver configurado no .env, tenta conectar no MySQL
+    e faz fallback automático para o SQLite local caso o servidor esteja indisponível.
     """
+    if DB_ENGINE != "mysql":
+        return _criar_engine_sqlite()
+
     usuario = quote_plus(DB_USER)
     senha = quote_plus(DB_PSWD)
     server_url = f"mysql+pymysql://{usuario}:{senha}@{DB_HOST}"
@@ -37,10 +49,7 @@ def criar_engine():
         return create_engine(database_url, pool_pre_ping=True)
     except Exception as erro:
         print(f"[AVISO] MySQL indisponível ({erro}). Usando banco local SQLite (reputacao_local.db).")
-        return create_engine(
-            "sqlite:///./reputacao_local.db",
-            connect_args={"check_same_thread": False},
-        )
+        return _criar_engine_sqlite()
 
 
 # Motor de conexão com o banco de dados
