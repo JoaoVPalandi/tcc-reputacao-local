@@ -1,0 +1,218 @@
+========================================================================
+ROTEIRO DE APRESENTACAO (BLOCO DE NOTAS) — TESTES DE SOFTWARE DO TCC
+Sistema de Gestao de Prova Social e Reputacao Local
+Grupo 6: Joao Pedro, Joao Vitor (Palandi) e Pedro Cesar — ADS SENAI
+========================================================================
+
+SUGESTAO OPCIONAL DE DIVISAO ENTRE OS 3 INTEGRANTES (adaptavel):
+- Pessoa 1 (ex.: Joao Vitor): Slides 1 a 4 (Abertura, Visao Geral e Testes Unitarios API + Kotlin)
+- Pessoa 2 (ex.: Pedro Cesar): Slides 5 a 11 (Testes Funcionais no Site e no Swagger)
+- Pessoa 3 (ex.: Joao Pedro): Slides 12 a 17 (App Android no Emulador, Usabilidade e Conclusao)
+
+Dica rapida: Nao precisa decorar palavra por palavra. Use este texto como
+guia para explicar, em linguagem simples, O QUE foi testado e O QUE cada
+funcao ENVIA e RECEBE em cada tela.
+
+------------------------------------------------------------------------
+SLIDE 1 — CAPA (Testes do Sistema — Reputacao Local)
+------------------------------------------------------------------------
+"Bom dia! Nos somos o Grupo 6 — Joao Pedro, Joao Vitor e Pedro Cesar — e
+hoje vamos apresentar os resultados reais dos testes do nosso TCC, o
+Sistema de Gestao de Prova Social e Reputacao Local.
+
+Organizamos a apresentacao em 4 partes, como aparece nos cards da capa:
+1) os 6 Testes Unitarios no back-end, site e app Android;
+2) os 8 Testes Funcionais no navegador, Swagger e emulador Android;
+3) as 4 tarefas de Usabilidade com nota media 4,73 de 5;
+e 4) os 15 prints reais capturados durante a execucao."
+
+------------------------------------------------------------------------
+SLIDE 2 — VISAO GERAL (Como os Testes Funcionam)
+------------------------------------------------------------------------
+"Neste slide resumimos como cada camada do projeto foi testada:
+
+1. Nos Unitarios da API e do site, enviamos senhas, notas de 1 a 5 e
+telefones para conferir se a criptografia, o token JWT, o calculo do NPS
+e a mascara funcionam isoladamente.
+2. No Unitario do app Android em Kotlin, testamos conversao de data, QR Code
+e URL antes mesmo de gerar o APK.
+3. Nos Funcionais, simulamos o uso real do cliente e do gestor no site, no
+Swagger e no celular Android.
+4. E na Usabilidade, medimos o tempo e a facilidade de uso direto pelo
+formulario integrado no site."
+
+------------------------------------------------------------------------
+SLIDE 3 — TU-01 a TU-04: Testes Unitarios Back-end Python
+------------------------------------------------------------------------
+"Comecando pelos testes unitarios do back-end em Python, rodamos tudo com
+banco SQLite em memoria para nao mexer nos dados oficiais.
+
+Testamos quatro funcoes principais: gerar_hash() e gerar_token() para a
+seguranca; criar_avaliacao() para a triagem; e obter_metricas() para o NPS.
+Nos enviamos a senha 'admin123', notas de 1 a 5 (incluindo tentativas fora
+da faixa para validar o bloqueio) e 10 avaliacoes de exemplo, alem de uma
+empresa vazia.
+Recebemos de volta o hash bcrypt, o token JWT de 8 horas, o bloqueio de
+notas invalidas, o NPS 20,0, media 3,7 e retorno 0,0 sem erro quando nao
+ha avaliacoes. Todos os 4 testes passaram em 2,63 segundos."
+
+------------------------------------------------------------------------
+SLIDE 4 — TU-06: Testes Unitarios Android em Kotlin
+------------------------------------------------------------------------
+"Aqui esta o teste unitario do aplicativo Android, executado pelo Gradle
+com JUnit antes de compilar o APK.
+
+Executamos tres funcoes: formatarDataIsoBr(), gerarQrCodeBitmap() e
+normalizarBaseUrl().
+Enviamos uma data ISO, um texto vazio e o link do Google, alem de um
+endereco sem 'http://'.
+Recebemos a data formatada para o padrao brasileiro (20/11/2026 18:10),
+retorno nulo seguro para entrada vazia, matriz QR Code 640x640 e a URL
+corrigida com 'http://10.0.2.2:8000/'. Os 3 testes passaram em 0,097s."
+
+------------------------------------------------------------------------
+SLIDE 5 — TF-01 (1/3): Login Web com Senha Incorreta
+------------------------------------------------------------------------
+"Passando para os testes funcionais no site, o primeiro cenario testa o
+bloqueio de login errado na tela index.html.
+
+Quando o usuario envia um e-mail valido da clinica com uma senha incorreta,
+a funcao login() chama verificar_senha() na rota POST /auth/login.
+A API devolve erro HTTP 401 e o front-end mostra o alerta 'E-mail ou senha
+invalidos.', sem gravar nenhuma sessao no navegador."
+
+------------------------------------------------------------------------
+SLIDE 6 — TF-01 / TU-05: Login Valido, Dashboard NPS e Zona NPS
+------------------------------------------------------------------------
+"Ja quando enviamos as credenciais corretas de admin@sorrisopleno.com.br,
+a funcao login() devolve o token JWT e o painel carrega as metricas com
+carregarMetricas().
+
+Nesse momento tambem entra o teste unitario TU-05 do site: a funcao
+classificarZonaNps() recebe o NPS calculado (14,2 nas 14 avaliacoes da
+clinica) e exibe automaticamente o selo 'Aperfeicoamento' no card."
+
+------------------------------------------------------------------------
+SLIDE 7 — TF-01 (3/3): Bloqueio Multi-Tenant no Swagger UI (HTTP 403)
+------------------------------------------------------------------------
+"Esse teste e de seguranca entre clinicas diferentes, feito direto no
+Swagger UI da API.
+
+Enviamos o token JWT da Empresa 1 tentando consultar as metricas da
+Empresa 2 na rota GET /empresas/2/metricas.
+A funcao obter_usuario_logado() identifica que o token nao pertence a
+aquela empresa e obter_metricas() devolve HTTP 403 Forbidden, garantindo o
+isolamento multi-tenant."
+
+------------------------------------------------------------------------
+SLIDE 8 — TF-02: Avaliacao Web Promotora (5 Estrelas -> Google)
+------------------------------------------------------------------------
+"Agora o fluxo do cliente satisfeito na pagina publica avaliar.html.
+
+Enviamos nota 5 para a empresa 1, selecionando a profissional Dra. Camila
+Duarte. A funcao tratarPromotor() envia esses dados para criar_avaliacao()
+no POST /avaliacoes.
+A API devolve o link do Google Maps com status NAO_APLICAVEL, e a tela
+exibe a mensagem de agradecimento com contagem de 3 segundos para levar o
+cliente direto para avaliar no Google."
+
+------------------------------------------------------------------------
+SLIDE 9 — TF-03 / TU-05: Avaliacao Detratora Web (2 Estrelas -> Ouvidoria)
+------------------------------------------------------------------------
+"Quando o cliente da uma nota baixa, de 1 a 3 estrelas, o sistema nao
+envia para o Google, e sim para a ouvidoria privada.
+
+Aqui tambem validamos a funcao formatarTelefoneInput() do TU-05: ao enviar
+o telefone '11988887777', o sistema devolve na hora a mascara '(11)
+98888-7777'. Ao enviar o relato de Carlos Teste com nota 2, criar_avaliacao()
+grava com status PENDENTE e devolve o Protocolo #16 na tela."
+
+------------------------------------------------------------------------
+SLIDE 10 — TF-04: Resolver Pendencia e Filtrar no Dashboard
+------------------------------------------------------------------------
+"De volta ao Painel do Gestor, testamos o tratamento da reclamacao do
+Carlos Teste.
+
+Ao clicar em 'Marcar como Resolvido', a funcao marcarComoResolvido() envia
+o ID da avaliacao com o token JWT para resolver_avaliacao() via PATCH.
+O sistema muda o status para RESOLVIDO com data e hora (30/11/2026, 08:50),
+reduz os pendentes de 4 para 3 e passa a exibir o registro no filtro
+Resolvidos com selo verde."
+
+------------------------------------------------------------------------
+SLIDE 11 — TF-05: Gerador de Link Pos-Atendimento WhatsApp
+------------------------------------------------------------------------
+"Para facilitar o envio do convite aos pacientes, temos o gerador de link
+do WhatsApp no proprio painel.
+
+Informando o nome 'Maria Clara' e o numero '(11) 99999-8888', as funcoes
+construirUrlPublicaAvaliacao() e atualizarPreviewWhatsapp() montam o link
+wa.me com DDI 55 e mensagem pronta, alem de copiar a URL publica com
+confirmacao verde na tela."
+
+------------------------------------------------------------------------
+SLIDE 12 — App Android (Pixel_6a): Login Totem & QR Code 5 Estrelas (TF-06)
+------------------------------------------------------------------------
+"Passando para o aplicativo mobile em Kotlin, rodamos os testes no Emulador
+Pixel_6a conectado a nossa API local.
+
+Na tela esquerda, fazerLogin() autentica o aparelho direto no Modo Totem
+de balcao. Na direita, quando o cliente toca em 5 estrelas,
+selecionarNotaTotem(5) grava a nota na API e gerarQrCodeBitmap() cria o
+QR Code do Google Maps offline na tela, com botao de teste no navegador e
+retorno automatico em 20 segundos."
+
+------------------------------------------------------------------------
+SLIDE 13 — App Android (TF-07): Ouvidoria Detratora no Totem
+------------------------------------------------------------------------
+"No mesmo Totem Android, testamos o fluxo de nota baixa enviando nota 2 e
+a mensagem 'Teste ouvidoria pelo Totem Android'.
+
+A funcao enviarOuvidoria() manda os dados para POST /avaliacoes e recebe
+o alerta 'Manifestacao registrada' junto com o Protocolo interno #23.
+Depois disso, resetarTotem() reinicia a tela sozinha em 5 segundos para
+o proximo atendimento."
+
+------------------------------------------------------------------------
+SLIDE 14 — App Android (TF-08): Cadeado LGPD & Painel Gestor Mobile
+------------------------------------------------------------------------
+"Como o Totem fica no balcao publico, existe um cadeado no topo direito
+para proteger os relatos internos seguindo a LGPD.
+
+Testamos desbloquearModoGestor() primeiro enviando uma senha errada
+('000000') e recebemos o bloqueio 'Senha incorreta.'. Depois enviamos a
+senha correta ('admin123') e carregarDadosGestor() abriu o Painel Gestor
+Mobile mostrando NPS 21,8, media 3,74 de 5, 5 pendentes e o relato de 2
+estrelas recem-enviado pelo Totem."
+
+------------------------------------------------------------------------
+SLIDE 15 — Pesquisa de Usabilidade Integrada ao Site (usabilidade.html)
+------------------------------------------------------------------------
+"Para testar a usabilidade sem depender de formulario externo, criamos a
+pagina usabilidade.html integrada na barra superior do proprio site.
+
+As funcoes atualizarBotoesEscala() e salvarRespostas() recebem o nome do
+participante, a tarefa observada (USAB-01 a USAB-04), o tempo gasto, se
+concluiu sem ajuda e 5 notas de 1 a 5. Tudo e salvo no navegador via
+localStorage, sem alterar as 5 tabelas do banco SQL."
+
+------------------------------------------------------------------------
+SLIDE 16 — Resultados da Pesquisa de Usabilidade (Grupo 6)
+------------------------------------------------------------------------
+"Ao registrar as avaliacoes internas iniciais dos 3 integrantes do Grupo 6
+— Joao Vitor em 18s, Pedro Cesar em 34s e Joao Pedro em 29s — a funcao
+renderizarResumo() consolidou os indicadores em tempo real.
+
+Atingimos media geral 4,73 de 5 (acima da meta de 4,0) e 100% de autonomia
+sem ajuda, mantendo a pagina pronta tambem para receber avaliacoes de
+usuarios externos."
+
+------------------------------------------------------------------------
+SLIDE 17 — Conclusao Final e Aprovacao
+------------------------------------------------------------------------
+"Para encerrar, todos os quatro blocos planejados — unitarios API e Web,
+unitarios Kotlin, funcionais Web/API/Android e usabilidade integrada —
+foram executados e validados com 15 evidencias reais em tela.
+
+Por isso, no termo oficial Registro_Resultados_Testes_TCC.docx, o sistema
+foi classificado como Produto Considerado Conforme. Muito obrigado!"
