@@ -2,11 +2,19 @@ package com.example.appreputacao.ui.screens
 
 import android.content.Intent
 import android.net.Uri
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -68,12 +76,18 @@ import androidx.compose.ui.unit.sp
 import com.example.appreputacao.data.model.ProfissionalPublico
 import com.example.appreputacao.ui.theme.BorderGray
 import com.example.appreputacao.ui.theme.CanvasGray
+import com.example.appreputacao.ui.theme.EmeraldAccent
 import com.example.appreputacao.ui.theme.ErrorBg
 import com.example.appreputacao.ui.theme.ErrorBorder
 import com.example.appreputacao.ui.theme.ErrorText
 import com.example.appreputacao.ui.theme.NavyHeader
+import com.example.appreputacao.ui.theme.NavyHeaderAccent
 import com.example.appreputacao.ui.theme.PrimaryBlue
+import com.example.appreputacao.ui.theme.PrimaryBlueBorder
+import com.example.appreputacao.ui.theme.PrimaryBlueSoft
 import com.example.appreputacao.ui.theme.StarAmber
+import com.example.appreputacao.ui.theme.StarAmberBorder
+import com.example.appreputacao.ui.theme.StarAmberSoft
 import com.example.appreputacao.ui.theme.SuccessBg
 import com.example.appreputacao.ui.theme.SuccessBorder
 import com.example.appreputacao.ui.theme.SuccessText
@@ -115,12 +129,16 @@ fun TotemScreen(
     Scaffold(
         containerColor = CanvasGray,
         topBar = {
-            Surface(color = NavyHeader, modifier = Modifier.fillMaxWidth()) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(Brush.horizontalGradient(listOf(NavyHeader, NavyHeaderAccent)))
+            ) {
                 Row(
                     modifier = Modifier
                         .statusBarsPadding()
                         .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                        .padding(horizontal = 16.dp, vertical = 14.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
@@ -128,13 +146,13 @@ fun TotemScreen(
                         Text(
                             text = nomeEmpresa.ifBlank { "Totem de Avaliação" },
                             color = Color.White,
-                            fontSize = 17.sp,
-                            fontWeight = FontWeight.SemiBold
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.Bold
                         )
                         Text(
                             text = "Avaliação rápida de atendimento",
-                            color = Color(0xFFCBD5E1),
-                            fontSize = 12.sp
+                            color = Color(0xFFDBEAFE),
+                            fontSize = 12.5.sp
                         )
                     }
 
@@ -162,8 +180,9 @@ fun TotemScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .widthIn(max = 560.dp),
-                shape = RoundedCornerShape(6.dp),
+                shape = RoundedCornerShape(14.dp),
                 colors = CardDefaults.cardColors(containerColor = SurfaceWhite),
+                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
                 border = BorderStroke(1.dp, BorderGray)
             ) {
                 Column(
@@ -173,7 +192,7 @@ fun TotemScreen(
                     if (!erroTotem.isNullOrBlank()) {
                         Surface(
                             color = ErrorBg,
-                            shape = RoundedCornerShape(4.dp),
+                            shape = RoundedCornerShape(8.dp),
                             border = BorderStroke(1.dp, ErrorBorder),
                             modifier = Modifier.fillMaxWidth()
                         ) {
@@ -186,40 +205,50 @@ fun TotemScreen(
                         }
                     }
 
-                    when (etapa) {
-                        is TotemEtapa.SelecaoEstrelas -> {
-                            ConteudoSelecaoEstrelas(
-                                profissionais = profissionais,
-                                profissionalSelecionadoId = profissionalSelecionadoId,
-                                enviando = enviandoAvaliacao,
-                                onSelecionarProfissional = onSelecionarProfissional,
-                                onSelecionarNota = onSelecionarNota
-                            )
-                        }
+                    AnimatedContent(
+                        targetState = etapa,
+                        contentKey = { it::class },
+                        transitionSpec = {
+                            (fadeIn(tween(260)) + slideInVertically(tween(260)) { it / 16 })
+                                .togetherWith(fadeOut(tween(180)))
+                        },
+                        label = "totem_etapa"
+                    ) { etapaAtual ->
+                        when (etapaAtual) {
+                            is TotemEtapa.SelecaoEstrelas -> {
+                                ConteudoSelecaoEstrelas(
+                                    profissionais = profissionais,
+                                    profissionalSelecionadoId = profissionalSelecionadoId,
+                                    enviando = enviandoAvaliacao,
+                                    onSelecionarProfissional = onSelecionarProfissional,
+                                    onSelecionarNota = onSelecionarNota
+                                )
+                            }
 
-                        is TotemEtapa.OuvidoriaForm -> {
-                            ConteudoOuvidoriaForm(
-                                notaInicial = etapa.nota,
-                                enviando = enviandoAvaliacao,
-                                onVoltar = onResetarTotem,
-                                onEnviar = onEnviarOuvidoria
-                            )
-                        }
+                            is TotemEtapa.OuvidoriaForm -> {
+                                ConteudoOuvidoriaForm(
+                                    notaInicial = etapaAtual.nota,
+                                    enviando = enviandoAvaliacao,
+                                    onVoltar = onResetarTotem,
+                                    onEnviar = onEnviarOuvidoria
+                                )
+                            }
 
-                        is TotemEtapa.QrCodePromotor -> {
-                            ConteudoQrCodePromotor(
-                                linkGoogle = etapa.linkGoogle,
-                                registradoNaApi = etapa.registradoNaApi,
-                                onConcluir = onResetarTotem
-                            )
-                        }
+                            is TotemEtapa.QrCodePromotor -> {
+                                ConteudoQrCodePromotor(
+                                    linkGoogle = etapaAtual.linkGoogle,
+                                    registradoNaApi = etapaAtual.registradoNaApi,
+                                    onConcluir = onResetarTotem
+                                )
+                            }
 
-                        is TotemEtapa.OuvidoriaConcluida -> {
-                            ConteudoOuvidoriaConcluida(
-                                protocoloId = etapa.protocoloId,
-                                mensagem = etapa.mensagem,
-                                onConcluir = onResetarTotem
-                            )
+                            is TotemEtapa.OuvidoriaConcluida -> {
+                                ConteudoOuvidoriaConcluida(
+                                    protocoloId = etapaAtual.protocoloId,
+                                    mensagem = etapaAtual.mensagem,
+                                    onConcluir = onResetarTotem
+                                )
+                            }
                         }
                     }
                 }
@@ -344,13 +373,24 @@ private fun ConteudoSelecaoEstrelas(
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             for (nota in 1..5) {
+                val destaquePromotor = nota >= 4
+                val fundoBotao = if (destaquePromotor) StarAmberSoft else SurfaceAlt
+                val bordaBotao = when {
+                    nota == 5 -> EmeraldAccent.copy(alpha = 0.55f)
+                    destaquePromotor -> StarAmber
+                    else -> StarAmberBorder
+                }
+                val corEstrela = if (destaquePromotor) StarAmber else StarAmber.copy(alpha = 0.85f)
+
                 Surface(
-                    shape = RoundedCornerShape(4.dp),
-                    color = SurfaceAlt,
-                    border = BorderStroke(1.dp, BorderGray),
+                    shape = RoundedCornerShape(12.dp),
+                    color = fundoBotao,
+                    shadowElevation = if (destaquePromotor) 3.dp else 1.dp,
+                    border = BorderStroke(if (destaquePromotor) 1.5.dp else 1.dp, bordaBotao),
                     modifier = Modifier
                         .weight(1f)
-                        .height(84.dp)
+                        .height(92.dp)
+                        .clip(RoundedCornerShape(12.dp))
                         .clickable(enabled = !enviando) { onSelecionarNota(nota) }
                 ) {
                     Column(
@@ -359,14 +399,14 @@ private fun ConteudoSelecaoEstrelas(
                         modifier = Modifier.padding(6.dp)
                     ) {
                         EstrelaVetorial(
-                            cor = StarAmber,
-                            modifier = Modifier.size(30.dp)
+                            cor = corEstrela,
+                            modifier = Modifier.size(34.dp)
                         )
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(
                             text = nota.toString(),
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.Bold,
+                            fontSize = 17.sp,
+                            fontWeight = FontWeight.ExtraBold,
                             color = TextPrimary
                         )
                     }
@@ -374,12 +414,21 @@ private fun ConteudoSelecaoEstrelas(
             }
         }
 
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween
+        Surface(
+            color = PrimaryBlueSoft,
+            shape = RoundedCornerShape(8.dp),
+            border = BorderStroke(1.dp, PrimaryBlueBorder),
+            modifier = Modifier.fillMaxWidth()
         ) {
-            Text(text = "1 — Muito insatisfeito", fontSize = 12.sp, color = TextMuted)
-            Text(text = "5 — Excelente", fontSize = 12.sp, color = TextMuted)
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp, vertical = 8.dp),
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Text(text = "1 — Muito insatisfeito", fontSize = 12.sp, color = TextSecondary, fontWeight = FontWeight.Medium)
+                Text(text = "5 — Excelente", fontSize = 12.sp, color = PrimaryBlue, fontWeight = FontWeight.SemiBold)
+            }
         }
 
         if (enviando) {

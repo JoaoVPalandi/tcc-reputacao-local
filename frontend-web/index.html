@@ -11,12 +11,14 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="marca">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l7.1-1.01L12 2z" />
-        </svg>
+        <span class="marca-icone" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l7.1-1.01L12 2z" />
+          </svg>
+        </span>
         <div>
           Reputação Local
-          <span class="marca-sub">Gestão de Prova Social e Ouvidoria</span>
+          <span class="marca-sub">Gestão de Prova Social, NPS e Ouvidoria</span>
         </div>
       </div>
       <div class="topbar-acoes">
@@ -32,63 +34,285 @@
 
   <main class="auth-layout">
     <section class="auth-grid">
-      <div class="auth-info">
-        <span class="auth-etiqueta">Painel B2B</span>
-        <h1>Acompanhamento de NPS e Reputação Online</h1>
+      <!-- Painel esquerdo: Proposta de valor + Diagrama interativo de triagem -->
+      <div class="auth-info animar-entrada">
+        <span class="auth-etiqueta">Plataforma B2B • Triagem Inteligente</span>
+        <h1>Transforme cada atendimento em reputação positiva</h1>
         <p>
-          Acesse o painel administrativo para monitorar a satisfação dos clientes,
-          acompanhar o índice NPS e tratar manifestações internas antes que se tornem
-          críticas públicas.
+          Monitore a satisfação dos seus clientes em tempo real, impulsione suas avaliações
+          públicas no Google Meu Negócio e trate feedbacks críticos antes que virem reclamações abertas.
         </p>
+
+        <div class="triagem-diagrama" aria-label="Fluxo interativo da triagem inteligente">
+          <div class="triagem-topo">
+            <div class="triagem-entrada">
+              <span class="triagem-passo-tag">Etapa 1 • Coleta (30s)</span>
+              <strong>Cliente avalia de 1 a 5 estrelas</strong>
+              <span class="triagem-sub">Totem na recepção, QR Code ou link de WhatsApp</span>
+            </div>
+            <div class="triagem-simulacao" role="group" aria-label="Simular roteamento da triagem">
+              <button type="button" class="sim-btn ativo" data-sim="promotor">Simular 4–5 ★</button>
+              <button type="button" class="sim-btn" data-sim="detrator">Simular 1–3 ★</button>
+            </div>
+          </div>
+
+          <div class="triagem-conectores" aria-hidden="true">
+            <span class="conector-ramo promotor ativo" id="conector-promotor"></span>
+            <span class="conector-ramo detrator" id="conector-detrator"></span>
+          </div>
+
+          <div class="triagem-ramas">
+            <div class="triagem-ramo promotor ativo" id="ramo-promotor">
+              <div class="ramo-cabecalho">
+                <span class="badge badge-resolvido">Notas 4–5 ★ • Promotores</span>
+              </div>
+              <strong>Google Meu Negócio</strong>
+              <p>
+                Direcionamento automático em 3s para publicar a avaliação positiva e fortalecer o SEO local.
+              </p>
+            </div>
+
+            <div class="triagem-ramo detrator" id="ramo-detrator">
+              <div class="ramo-cabecalho">
+                <span class="badge badge-aviso">Notas 1–3 ★ • Detratores</span>
+              </div>
+              <strong>Ouvidoria Interna Privada</strong>
+              <p>
+                Retém a insatisfação internamente, gera protocolo <code>#ID</code> e alerta o gestor para reversão.
+              </p>
+            </div>
+          </div>
+        </div>
+
         <ul class="auth-lista">
-          <li>Promotores (notas 4 e 5) direcionados ao Google Meu Negócio.</li>
-          <li>Detratores (notas 1, 2 e 3) retidos na ouvidoria interna privada.</li>
-          <li>Link rápido para disparo pós-atendimento via WhatsApp.</li>
+          <li>Painel multiempresa com NPS, evolução de 7 dias e ranking por profissional.</li>
+          <li>Campanhas segmentadas com geração instantânea de QR Code offline.</li>
+          <li>Cadastro completo da empresa em segundos com busca automática de CEP.</li>
         </ul>
       </div>
 
-      <div class="card auth-card">
-        <h2 class="card-titulo">Entrar no Painel</h2>
-        <p class="card-subtitulo">Informe suas credenciais de acesso corporativo.</p>
-
-        <div id="alerta-login" class="alert alert-erro oculto" role="alert"></div>
-
-        <form id="form-login" class="auth-form" novalidate>
-          <div class="form-group">
-            <label class="form-label" for="email">E-mail corporativo</label>
-            <input
-              class="input"
-              type="email"
-              id="email"
-              name="email"
-              placeholder="admin@sorrisopleno.com.br"
-              autocomplete="email"
-              required
-            />
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="senha">Senha</label>
-            <input
-              class="input"
-              type="password"
-              id="senha"
-              name="senha"
-              placeholder="Digite sua senha"
-              autocomplete="current-password"
-              required
-            />
-          </div>
-
-          <button id="btn-entrar" class="btn btn-primary auth-submit" type="submit">
-            Acessar Dashboard
+      <!-- Painel direito: Card de Autenticação com Abas Entrar / Criar Conta -->
+      <div class="card auth-card animar-entrada">
+        <div class="auth-tabs" role="tablist" aria-label="Acesso ou cadastro">
+          <button
+            type="button"
+            id="tab-entrar"
+            class="auth-tab ativo"
+            role="tab"
+            aria-selected="true"
+            aria-controls="painel-entrar"
+          >
+            Entrar
           </button>
-        </form>
+          <button
+            type="button"
+            id="tab-registrar"
+            class="auth-tab"
+            role="tab"
+            aria-selected="false"
+            aria-controls="painel-registrar"
+          >
+            Criar Conta
+          </button>
+        </div>
 
-        <div class="auth-demo">
-          <strong>Ambiente de demonstração (seed):</strong>
-          <div>E-mail: <code>admin@sorrisopleno.com.br</code></div>
-          <div>Senha: <code>admin123</code></div>
+        <!-- Aba 1: Entrar -->
+        <div id="painel-entrar" role="tabpanel" aria-labelledby="tab-entrar">
+          <h2 class="card-titulo">Acessar Painel Corporativo</h2>
+          <p class="card-subtitulo">Informe suas credenciais de gestor ou recepção.</p>
+
+          <div id="alerta-login" class="alert alert-erro oculto" role="alert"></div>
+
+          <form id="form-login" class="auth-form" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="email">E-mail corporativo</label>
+              <input
+                class="input"
+                type="email"
+                id="email"
+                name="email"
+                placeholder="admin@sorrisopleno.com.br"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="senha">Senha</label>
+              <input
+                class="input"
+                type="password"
+                id="senha"
+                name="senha"
+                placeholder="Digite sua senha"
+                autocomplete="current-password"
+                required
+              />
+            </div>
+
+            <button id="btn-entrar" class="btn btn-primary auth-submit" type="submit">
+              Acessar Dashboard
+            </button>
+          </form>
+
+          <div class="auth-demo">
+            <div class="auth-demo-topo">
+              <strong>Ambiente de demonstração (seed)</strong>
+              <button id="btn-demo" type="button" class="btn btn-secondary btn-sm">
+                Preencher conta demo
+              </button>
+            </div>
+            <div>E-mail: <code>admin@sorrisopleno.com.br</code></div>
+            <div>Senha: <code>admin123</code></div>
+          </div>
+        </div>
+
+        <!-- Aba 2: Criar Conta -->
+        <div id="painel-registrar" class="oculto" role="tabpanel" aria-labelledby="tab-registrar">
+          <h2 class="card-titulo">Cadastrar Nova Empresa</h2>
+          <p class="card-subtitulo">
+            Crie sua conta gratuita e receba 3 campanhas prontas (WhatsApp, Totem e QR Code).
+          </p>
+
+          <div id="alerta-registro" class="alert alert-erro oculto" role="alert"></div>
+
+          <form id="form-registro" class="auth-form" novalidate>
+            <div class="auth-secao-label">Dados da Empresa</div>
+
+            <div class="form-group">
+              <label class="form-label" for="reg-empresa">Nome fantasia *</label>
+              <input
+                class="input"
+                type="text"
+                id="reg-empresa"
+                placeholder="Ex.: Clínica Vida Plena"
+                required
+              />
+            </div>
+
+            <div class="reg-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="reg-cnpj">CNPJ *</label>
+                <input
+                  class="input tabular"
+                  type="text"
+                  id="reg-cnpj"
+                  placeholder="00.000.000/0000-00"
+                  inputmode="numeric"
+                  maxlength="18"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="reg-cep">CEP</label>
+                <div class="input-acao">
+                  <input
+                    class="input tabular"
+                    type="text"
+                    id="reg-cep"
+                    placeholder="00000-000"
+                    inputmode="numeric"
+                    maxlength="9"
+                  />
+                  <button
+                    id="btn-buscar-cep"
+                    type="button"
+                    class="btn btn-secondary btn-sm"
+                    title="Consultar endereço pelo CEP"
+                  >
+                    Buscar
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="reg-logradouro">Logradouro</label>
+              <input
+                class="input"
+                type="text"
+                id="reg-logradouro"
+                placeholder="Rua, avenida..."
+              />
+            </div>
+
+            <div class="reg-grid-cidade">
+              <div class="form-group">
+                <label class="form-label" for="reg-cidade">Cidade</label>
+                <input class="input" type="text" id="reg-cidade" placeholder="Ex.: São Paulo" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="reg-uf">UF</label>
+                <input
+                  class="input"
+                  type="text"
+                  id="reg-uf"
+                  placeholder="SP"
+                  maxlength="2"
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="label-com-acao">
+                <label class="form-label" for="reg-google-link">Link do Google Meu Negócio *</label>
+                <button id="btn-sugerir-google" type="button" class="btn-link">
+                  Sugerir link automático
+                </button>
+              </div>
+              <input
+                class="input"
+                type="url"
+                id="reg-google-link"
+                placeholder="https://g.page/r/sua-empresa/review"
+                required
+              />
+            </div>
+
+            <div class="auth-secao-label">Gestor Responsável (ADMIN)</div>
+
+            <div class="form-group">
+              <label class="form-label" for="reg-admin-nome">Nome do gestor *</label>
+              <input
+                class="input"
+                type="text"
+                id="reg-admin-nome"
+                placeholder="Ex.: Dra. Mariana Souza"
+                required
+              />
+            </div>
+
+            <div class="reg-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="reg-admin-email">E-mail de acesso *</label>
+                <input
+                  class="input"
+                  type="email"
+                  id="reg-admin-email"
+                  placeholder="gestor@empresa.com.br"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="reg-admin-senha">Senha (mín. 6) *</label>
+                <input
+                  class="input"
+                  type="password"
+                  id="reg-admin-senha"
+                  placeholder="Mínimo 6 caracteres"
+                  minlength="6"
+                  required
+                />
+              </div>
+            </div>
+
+            <button id="btn-registrar" class="btn btn-primary auth-submit" type="submit">
+              Criar Conta e Entrar no Painel
+            </button>
+          </form>
         </div>
       </div>
     </section>

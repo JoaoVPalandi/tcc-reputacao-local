@@ -29,8 +29,21 @@ class MainActivity : ComponentActivity() {
                             apiBaseUrlInicial = uiState.apiBaseUrl,
                             carregando = uiState.carregandoLogin,
                             erro = uiState.erroLogin,
+                            onLimparErro = { viewModel.limparErroLogin() },
                             onEntrar = { email, senha, apiUrl, modo ->
                                 viewModel.fazerLogin(email, senha, apiUrl, modo)
+                            },
+                            onRegistrarConta = { nomeFantasia, cnpj, linkGoogle, adminNome, adminEmail, adminSenha, apiUrl, modo ->
+                                viewModel.registrarConta(
+                                    nomeFantasia = nomeFantasia,
+                                    cnpj = cnpj,
+                                    linkGoogleReview = linkGoogle,
+                                    adminNome = adminNome,
+                                    adminEmail = adminEmail,
+                                    adminSenha = adminSenha,
+                                    apiUrl = apiUrl,
+                                    modoDestino = modo
+                                )
                             }
                         )
                     }
@@ -67,11 +80,13 @@ class MainActivity : ComponentActivity() {
                             metricas = uiState.metricas,
                             negativas = uiState.negativas,
                             filtroAtual = uiState.filtroAtual,
+                            buscaTexto = uiState.buscaNegativas,
                             carregando = uiState.carregandoGestor,
                             resolvendoId = uiState.resolvendoId,
                             erro = uiState.erroGestor,
                             onAtualizar = { viewModel.carregarDadosGestor() },
                             onAlterarFiltro = { filtro -> viewModel.alterarFiltroNegativas(filtro) },
+                            onAlterarBusca = { texto -> viewModel.alterarBuscaNegativas(texto) },
                             onMarcarResolvido = { id -> viewModel.marcarComoResolvido(id) },
                             onIrParaTotem = { viewModel.irParaModoTotem() },
                             onSair = { viewModel.sair() }

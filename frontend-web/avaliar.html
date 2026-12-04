@@ -11,9 +11,11 @@
   <header class="topbar">
     <div class="container avaliacao-topbar">
       <div class="marca">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l7.1-1.01L12 2z" />
-        </svg>
+        <span class="marca-icone" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l7.1-1.01L12 2z" />
+          </svg>
+        </span>
         <div>
           <span id="nome-empresa-topo">Carregando empresa...</span>
           <span id="subtitulo-campanha" class="marca-sub">Pesquisa rápida de satisfação</span>
@@ -23,14 +25,15 @@
   </header>
 
   <main class="avaliacao-main">
-    <section class="card avaliacao-card">
+    <section class="card avaliacao-card animar-entrada">
       <div id="alerta-avaliar" class="alert alert-erro oculto" role="alert"></div>
 
       <!-- Etapa 1: Seleção da Nota (1 a 5 estrelas) -->
       <div id="bloco-coleta">
+        <span class="avaliacao-etiqueta">Pesquisa Rápida • 30 segundos</span>
         <h1 class="avaliacao-titulo">Como foi o seu atendimento?</h1>
         <p class="avaliacao-descricao">
-          Sua opinião leva menos de 30 segundos e nos ajuda a melhorar continuamente.
+          Sua opinião é fundamental para mantermos a qualidade do nosso atendimento.
         </p>
 
         <div id="grupo-profissional" class="form-group oculto">
@@ -45,7 +48,6 @@
         <div class="estrelas-bloco">
           <span class="form-label">Selecione uma nota de 1 a 5:</span>
           <div id="grade-estrelas" class="estrelas-grid" role="radiogroup" aria-label="Nota de 1 a 5 estrelas">
-            <!-- Botões gerados dinamicamente ou estáticos para toque rápido -->
             <button type="button" class="estrela-btn" data-nota="1" aria-label="Nota 1 de 5 - Muito ruim">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l7.1-1.01L12 2z" />
@@ -100,7 +102,7 @@
 
           <div class="form-group">
             <label class="form-label" for="comentario-interno">
-              O que podemos melhorar no atendimento?
+              O que podemos melhorar no atendimento? *
             </label>
             <textarea
               class="textarea"
@@ -124,7 +126,7 @@
                 Telefone / WhatsApp <span class="opcional">(opcional)</span>
               </label>
               <input
-                class="input"
+                class="input tabular"
                 type="tel"
                 id="telefone-cliente"
                 placeholder="(11) 99999-8888"
@@ -141,16 +143,30 @@
 
       <!-- Etapa 2B: Tela de Redirecionamento para Promotores (notas 4 ou 5) -->
       <div id="bloco-promotor" class="resultado-bloco oculto">
-        <div class="resultado-icone sucesso" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <polyline points="20 6 9 17 4 12" />
-          </svg>
+        <div class="celebracao-wrapper" aria-hidden="true">
+          <span class="confete c1"></span>
+          <span class="confete c2"></span>
+          <span class="confete c3"></span>
+          <span class="confete c4"></span>
+          <span class="confete c5"></span>
+          <span class="confete c6"></span>
+          <div class="resultado-icone sucesso">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </div>
         </div>
+
         <h2>Muito obrigado pela sua avaliação!</h2>
         <p id="mensagem-promotor">
           Ficamos felizes com o seu retorno positivo. Você será direcionado para publicar
           sua avaliação no Google em <strong id="contador-google" class="tabular">3</strong> segundos.
         </p>
+
+        <div class="progresso-google-trilha" aria-hidden="true">
+          <div id="barra-progresso-google" class="progresso-google-barra"></div>
+        </div>
+
         <a
           id="btn-ir-google"
           class="btn btn-primary btn-bloco"

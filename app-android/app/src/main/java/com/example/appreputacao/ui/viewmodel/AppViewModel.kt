@@ -8,12 +8,15 @@ import com.example.appreputacao.data.model.ApiErrorResponse
 import com.example.appreputacao.data.model.AvaliacaoCreateRequest
 import com.example.appreputacao.data.model.AvaliacaoNegativaItem
 import com.example.appreputacao.data.model.LoginRequest
+import com.example.appreputacao.data.model.LoginResponse
 import com.example.appreputacao.data.model.MetricasEmpresaResponse
 import com.example.appreputacao.data.model.ProfissionalPublico
+import com.example.appreputacao.data.model.RegistroContaRequest
 import com.example.appreputacao.data.model.UsuarioResumo
 import com.example.appreputacao.data.remote.ReputacaoApiService
 import com.example.appreputacao.data.remote.RetrofitClient
 import com.google.gson.Gson
+import com.google.gson.JsonParser
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -78,6 +81,7 @@ data class AppUiState(
     val metricas: MetricasEmpresaResponse? = null,
     val negativas: List<AvaliacaoNegativaItem> = emptyList(),
     val filtroAtual: FiltroNegativas = FiltroNegativas.PENDENTE,
+    val buscaNegativas: String = "",
     val carregandoGestor: Boolean = false,
     val resolvendoId: Int? = null,
     val erroGestor: String? = null
@@ -115,6 +119,22 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         val raw = response.errorBody()?.string()
         if (!raw.isNullOrBlank()) {
             try {
+                val root = JsonParser.parseString(raw)
+                if (root.isJsonObject) {
+                    val detailElement = root.asJsonObject.get("detail")
+                    if (detailElement != null) {
+                        if (detailElement.isJsonPrimitive) {
+                            val texto = detailElement.asString.trim()
+                            if (texto.isNotEmpty()) return texto
+                        } else if (detailElement.isJsonArray && detailElement.asJsonArray.size() > 0) {
+                            val primeiro = detailElement.asJsonArray[0]
+                            if (primeiro.isJsonObject && primeiro.asJsonObject.has("msg")) {
+                                val msg = primeiro.asJsonObject.get("msg").asString.trim()
+                                if (msg.isNotEmpty()) return msg
+                            }
+                        }
+                    }
+                }
                 val parsed = gson.fromJson(raw, ApiErrorResponse::class.java)
                 if (!parsed?.detail.isNullOrBlank()) {
                     return parsed.detail
@@ -129,6 +149,47 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     private fun mensagemErroConexao(): String {
         val url = _uiState.value.apiBaseUrl
         return "Não foi possível conectar à API em $url. Verifique se o FastAPI (Uvicorn) está em execução."
+    }
+
+    fun limparErroLogin() {
+        if (_uiState.value.erroLogin != null) {
+            _uiState.update { it.copy(erroLogin = null) }
+        }
+    }
+
+    private fun concluirAutenticacao(
+        loginBody: LoginResponse,
+        modoDestino: ModoInicial,
+        linkGoogleInicial: String? = null
+    ) {
+        sessionManager.salvarSessao(loginBody)
+        if (!linkGoogleInicial.isNullOrBlank()) {
+            sessionManager.salvarLinkGoogleCache(linkGoogleInicial)
+        }
+
+        val proximaTela = if (modoDestino == ModoInicial.TOTEM) {
+            TelaAtual.TOTEM
+        } else {
+            TelaAtual.GESTOR
+        }
+
+        _uiState.update {
+            it.copy(
+                carregandoLogin = false,
+                erroLogin = null,
+                usuario = loginBody.usuario,
+                nomeEmpresa = loginBody.usuario.nomeFantasiaEmpresa,
+                linkGoogleCache = linkGoogleInicial?.takeIf { link -> link.isNotBlank() }
+                    ?: it.linkGoogleCache,
+                telaAtual = proximaTela,
+                totemEtapa = TotemEtapa.SelecaoEstrelas
+            )
+        }
+
+        carregarDadosPublicosTotem()
+        if (proximaTela == TelaAtual.GESTOR) {
+            carregarDadosGestor(_uiState.value.filtroAtual)
+        }
     }
 
     fun fazerLogin(
@@ -165,30 +226,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                     return@launch
                 }
 
-                val loginBody = response.body()!!
-                sessionManager.salvarSessao(loginBody)
-
-                val proximaTela = if (modoDestino == ModoInicial.TOTEM) {
-                    TelaAtual.TOTEM
-                } else {
-                    TelaAtual.GESTOR
-                }
-
-                _uiState.update {
-                    it.copy(
-                        carregandoLogin = false,
-                        erroLogin = null,
-                        usuario = loginBody.usuario,
-                        nomeEmpresa = loginBody.usuario.nomeFantasiaEmpresa,
-                        telaAtual = proximaTela,
-                        totemEtapa = TotemEtapa.SelecaoEstrelas
-                    )
-                }
-
-                carregarDadosPublicosTotem()
-                if (proximaTela == TelaAtual.GESTOR) {
-                    carregarDadosGestor(_uiState.value.filtroAtual)
-                }
+                concluirAutenticacao(response.body()!!, modoDestino)
             } catch (_: IOException) {
                 _uiState.update {
                     it.copy(carregandoLogin = false, erroLogin = mensagemErroConexao())
@@ -198,6 +236,95 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                     it.copy(
                         carregandoLogin = false,
                         erroLogin = e.message ?: "Erro inesperado ao autenticar."
+                    )
+                }
+            }
+        }
+    }
+
+    fun registrarConta(
+        nomeFantasia: String,
+        cnpj: String,
+        linkGoogleReview: String,
+        adminNome: String,
+        adminEmail: String,
+        adminSenha: String,
+        apiUrl: String,
+        modoDestino: ModoInicial,
+        cep: String = "",
+        logradouro: String = "",
+        cidade: String = "",
+        uf: String = ""
+    ) {
+        val nomeFantasiaLimpo = nomeFantasia.trim()
+        val cnpjLimpo = cnpj.trim()
+        val linkGoogleLimpo = linkGoogleReview.trim()
+        val adminNomeLimpo = adminNome.trim()
+        val adminEmailLimpo = adminEmail.trim()
+
+        val erroValidacao = when {
+            nomeFantasiaLimpo.isEmpty() -> "Informe o nome fantasia da empresa."
+            cnpjLimpo.isEmpty() -> "Informe o CNPJ da empresa."
+            linkGoogleLimpo.isEmpty() -> "Informe o link do Google Review."
+            adminNomeLimpo.isEmpty() -> "Informe o nome do gestor responsável."
+            adminEmailLimpo.isEmpty() -> "Informe o e-mail do gestor."
+            adminSenha.length < 6 -> "A senha deve ter pelo menos 6 caracteres."
+            else -> null
+        }
+
+        if (erroValidacao != null) {
+            _uiState.update { it.copy(erroLogin = erroValidacao) }
+            return
+        }
+
+        val urlNormalizada = RetrofitClient.normalizarBaseUrl(apiUrl)
+        sessionManager.salvarApiBaseUrl(urlNormalizada)
+
+        _uiState.update {
+            it.copy(
+                apiBaseUrl = urlNormalizada,
+                carregandoLogin = true,
+                erroLogin = null
+            )
+        }
+
+        viewModelScope.launch {
+            try {
+                val request = RegistroContaRequest(
+                    nomeFantasia = nomeFantasiaLimpo,
+                    cnpj = cnpjLimpo,
+                    linkGoogleReview = linkGoogleLimpo,
+                    cep = cep.trim().takeIf { it.isNotEmpty() },
+                    logradouro = logradouro.trim().takeIf { it.isNotEmpty() },
+                    cidade = cidade.trim().takeIf { it.isNotEmpty() },
+                    uf = uf.trim().takeIf { it.isNotEmpty() },
+                    adminNome = adminNomeLimpo,
+                    adminEmail = adminEmailLimpo,
+                    adminSenha = adminSenha
+                )
+                val response = api().registrar(request)
+                if (!response.isSuccessful || response.body() == null) {
+                    val mensagem = extrairErroApi(response, "Não foi possível criar a conta")
+                    _uiState.update {
+                        it.copy(carregandoLogin = false, erroLogin = mensagem)
+                    }
+                    return@launch
+                }
+
+                concluirAutenticacao(
+                    loginBody = response.body()!!,
+                    modoDestino = modoDestino,
+                    linkGoogleInicial = linkGoogleLimpo
+                )
+            } catch (_: IOException) {
+                _uiState.update {
+                    it.copy(carregandoLogin = false, erroLogin = mensagemErroConexao())
+                }
+            } catch (e: Exception) {
+                _uiState.update {
+                    it.copy(
+                        carregandoLogin = false,
+                        erroLogin = e.message ?: "Erro inesperado ao criar conta."
                     )
                 }
             }
@@ -560,6 +687,10 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
             return
         }
         carregarDadosGestor(filtro)
+    }
+
+    fun alterarBuscaNegativas(texto: String) {
+        _uiState.update { it.copy(buscaNegativas = texto) }
     }
 
     fun marcarComoResolvido(idAvaliacao: Int) {

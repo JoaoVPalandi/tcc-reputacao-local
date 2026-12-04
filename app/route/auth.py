@@ -9,15 +9,22 @@ from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from app.database import get_db
+from app.model.campanha import CampanhaModel
 from app.model.empresa import EmpresaModel
 from app.model.usuario import UsuarioModel
-from app.schema.usuario import LoginSchema
+from app.schema.usuario import LoginSchema, RegistroContaSchema
 
 auth = APIRouter()
 bearer_scheme = HTTPBearer()
 
 JWT_SECRET = getenv("JWT_SECRET", "segredo_tcc_reputacao_local_2026_seguro")
 JWT_ALGORITMO = "HS256"
+
+CAMPANHAS_PADRAO = (
+    ("Pós-Consulta WhatsApp", "WHATSAPP", "whatsapp-pos-consulta"),
+    ("Totem da Recepção", "TOTEM", "totem-recepcao"),
+    ("QR Code do Balcão", "QRCODE", "qrcode-balcao"),
+)
 
 
 def gerar_hash(senha: str) -> str:
@@ -71,6 +78,43 @@ def obter_usuario_logado(
     return usuario
 
 
+def exigir_admin(usuario_logado: UsuarioModel) -> None:
+    """Garante que apenas usuários com perfil ADMIN executem operações administrativas."""
+    if (usuario_logado.perfil or "").upper() != "ADMIN":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Apenas administradores podem realizar esta operação.",
+        )
+
+
+def _serializar_usuario_sessao(usuario: UsuarioModel, empresa: EmpresaModel | None) -> dict:
+    return {
+        "id_usuario": usuario.id_usuario,
+        "id_empresa": usuario.id_empresa,
+        "nome": usuario.nome,
+        "email": usuario.email,
+        "perfil": usuario.perfil,
+        "nome_fantasia_empresa": empresa.nome_fantasia if empresa else "",
+    }
+
+
+def _texto_obrigatorio(valor: str | None, nome_campo: str) -> str:
+    limpo = (valor or "").strip()
+    if not limpo:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"O campo '{nome_campo}' é obrigatório.",
+        )
+    return limpo
+
+
+def _texto_opcional(valor: str | None) -> str | None:
+    if not valor:
+        return None
+    limpo = valor.strip()
+    return limpo if limpo else None
+
+
 @auth.post("/login")
 def login(dados: LoginSchema, db: Session = Depends(get_db)):
     """Autentica o gestor/atendente e devolve o token JWT e os dados da empresa."""
@@ -96,12 +140,101 @@ def login(dados: LoginSchema, db: Session = Depends(get_db)):
     return {
         "access_token": gerar_token(usuario),
         "token_type": "bearer",
-        "usuario": {
-            "id_usuario": usuario.id_usuario,
-            "id_empresa": usuario.id_empresa,
-            "nome": usuario.nome,
-            "email": usuario.email,
-            "perfil": usuario.perfil,
-            "nome_fantasia_empresa": empresa.nome_fantasia if empresa else "",
-        },
+        "usuario": _serializar_usuario_sessao(usuario, empresa),
     }
+
+
+@auth.post("/registrar", status_code=status.HTTP_201_CREATED)
+def registrar_conta(dados: RegistroContaSchema, db: Session = Depends(get_db)):
+    """Cadastra empresa, gestor ADMIN e 3 campanhas padrão em transação única."""
+    nome_fantasia = _texto_obrigatorio(dados.nome_fantasia, "nome_fantasia")
+    cnpj_limpo = _texto_obrigatorio(dados.cnpj, "cnpj")
+    link_google = _texto_obrigatorio(dados.link_google_review, "link_google_review")
+    admin_nome = _texto_obrigatorio(dados.admin_nome, "admin_nome")
+    admin_email = _texto_obrigatorio(dados.admin_email, "admin_email").lower()
+
+    if "@" not in admin_email or "." not in admin_email.split("@")[-1]:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Informe um e-mail válido para o administrador.",
+        )
+
+    if len(dados.admin_senha) < 6 or len(dados.admin_senha.strip()) < 6:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="A senha do administrador deve ter pelo menos 6 caracteres.",
+        )
+
+    if db.query(EmpresaModel).filter(EmpresaModel.cnpj == cnpj_limpo).first():
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Já existe uma empresa cadastrada com este CNPJ.",
+        )
+
+    if db.query(UsuarioModel).filter(func.lower(UsuarioModel.email) == admin_email).first():
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Já existe um usuário cadastrado com este e-mail.",
+        )
+
+    uf_limpa = _texto_opcional(dados.uf)
+    if uf_limpa:
+        uf_limpa = uf_limpa.upper()[:2]
+
+    nova_empresa = EmpresaModel(
+        nome_fantasia=nome_fantasia,
+        cnpj=cnpj_limpo,
+        link_google_review=link_google,
+        cep=_texto_opcional(dados.cep),
+        logradouro=_texto_opcional(dados.logradouro),
+        cidade=_texto_opcional(dados.cidade),
+        uf=uf_limpa,
+    )
+    db.add(nova_empresa)
+    db.flush()
+
+    novo_admin = UsuarioModel(
+        id_empresa=nova_empresa.id_empresa,
+        nome=admin_nome,
+        email=admin_email,
+        senha_hash=gerar_hash(dados.admin_senha),
+        perfil="ADMIN",
+        ativo=True,
+    )
+    db.add(novo_admin)
+
+    campanhas_padrao = [
+        CampanhaModel(
+            id_empresa=nova_empresa.id_empresa,
+            titulo=titulo,
+            canal=canal,
+            codigo_slug=slug,
+            ativa=True,
+        )
+        for titulo, canal, slug in CAMPANHAS_PADRAO
+    ]
+    db.add_all(campanhas_padrao)
+
+    db.commit()
+    db.refresh(nova_empresa)
+    db.refresh(novo_admin)
+
+    return {
+        "access_token": gerar_token(novo_admin),
+        "token_type": "bearer",
+        "usuario": _serializar_usuario_sessao(novo_admin, nova_empresa),
+    }
+
+
+@auth.get("/me")
+def obter_sessao_atual(
+    usuario_logado: UsuarioModel = Depends(obter_usuario_logado),
+    db: Session = Depends(get_db),
+):
+    """Retorna os dados do usuário autenticado e da sua empresa."""
+    empresa = (
+        db.query(EmpresaModel)
+        .filter(EmpresaModel.id_empresa == usuario_logado.id_empresa)
+        .first()
+    )
+    return {"usuario": _serializar_usuario_sessao(usuario_logado, empresa)}

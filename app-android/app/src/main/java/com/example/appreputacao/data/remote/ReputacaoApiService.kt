@@ -8,6 +8,7 @@ import com.example.appreputacao.data.model.EmpresaPublicaResponse
 import com.example.appreputacao.data.model.LoginRequest
 import com.example.appreputacao.data.model.LoginResponse
 import com.example.appreputacao.data.model.MetricasEmpresaResponse
+import com.example.appreputacao.data.model.RegistroContaRequest
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
@@ -25,6 +26,11 @@ interface ReputacaoApiService {
     @POST("auth/login")
     suspend fun login(
         @Body request: LoginRequest
+    ): Response<LoginResponse>
+
+    @POST("auth/registrar")
+    suspend fun registrar(
+        @Body request: RegistroContaRequest
     ): Response<LoginResponse>
 
     @GET("empresas/{idEmpresa}/publico")
@@ -47,7 +53,8 @@ interface ReputacaoApiService {
     @GET("avaliacoes/negativas")
     suspend fun listarNegativas(
         @Header("Authorization") bearerToken: String,
-        @Query("status") status: String = "PENDENTE"
+        @Query("status") status: String = "PENDENTE",
+        @Query("busca") busca: String? = null
     ): Response<List<AvaliacaoNegativaItem>>
 
     @PATCH("avaliacoes/{idAvaliacao}/resolver")

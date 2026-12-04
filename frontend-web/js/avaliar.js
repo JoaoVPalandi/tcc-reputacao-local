@@ -41,6 +41,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const blocoPromotor = document.getElementById("bloco-promotor");
   const contadorGoogle = document.getElementById("contador-google");
+  const barraProgressoGoogle = document.getElementById("barra-progresso-google");
   const btnIrGoogle = document.getElementById("btn-ir-google");
 
   const blocoOuvidoriaConcluida = document.getElementById("bloco-ouvidoria-concluida");
@@ -148,19 +149,27 @@ document.addEventListener("DOMContentLoaded", () => {
       const linkGoogle = resposta.link_google_review || "#";
       btnIrGoogle.href = linkGoogle;
 
-      // Contagem regressiva curta antes de redirecionar para o Google Meu Negócio
+      // Contagem regressiva de 3s com barra de progresso visual
       let segundos = 3;
       contadorGoogle.textContent = String(segundos);
+      barraProgressoGoogle.style.width = "100%";
+
+      requestAnimationFrame(() => {
+        barraProgressoGoogle.style.width = "66%";
+      });
+
       const timer = setInterval(() => {
         segundos -= 1;
         if (segundos <= 0) {
           clearInterval(timer);
+          barraProgressoGoogle.style.width = "0%";
           if (linkGoogle !== "#") {
             window.location.href = linkGoogle;
           }
           return;
         }
         contadorGoogle.textContent = String(segundos);
+        barraProgressoGoogle.style.width = `${Math.round((segundos / 3) * 100)}%`;
       }, 1000);
     } catch (erro) {
       envioEmAndamento = false;
@@ -242,6 +251,7 @@ document.addEventListener("DOMContentLoaded", () => {
       blocoColeta.classList.add("oculto");
       blocoOuvidoriaConcluida.classList.remove("oculto");
       numeroProtocolo.textContent = `#${resposta.id_avaliacao}`;
+      mostrarToast(`Relato registrado com protocolo #${resposta.id_avaliacao}.`, "sucesso");
     } catch (erro) {
       envioEmAndamento = false;
       btnEnviarOuvidoria.disabled = false;

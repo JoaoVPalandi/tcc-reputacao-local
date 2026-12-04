@@ -11,9 +11,11 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="marca">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l7.1-1.01L12 2z" />
-        </svg>
+        <span class="marca-icone" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l7.1-1.01L12 2z" />
+          </svg>
+        </span>
         <div>
           <span id="header-empresa">Painel de Reputação Local</span>
           <span class="marca-sub" id="header-usuario">Carregando sessão...</span>
@@ -37,158 +39,565 @@
   <main class="container dashboard-main">
     <div id="alerta-dashboard" class="alert alert-erro oculto" role="alert"></div>
 
-    <!-- Grade de Indicadores (KPIs) -->
-    <section aria-label="Indicadores de desempenho">
-      <div class="kpi-grid">
-        <article class="card kpi-card">
-          <div class="kpi-cabecalho">
-            <span class="kpi-rotulo">Índice NPS (Escala 1–5)</span>
-            <span id="kpi-nps-zona" class="badge badge-neutro">--</span>
+    <!-- Navegação por Abas Internas -->
+    <nav class="dashboard-tabs" role="tablist" aria-label="Seções do painel">
+      <button type="button" class="dash-tab ativo" role="tab" aria-selected="true" data-tab="visao-geral" aria-controls="painel-visao-geral">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="9" rx="1" />
+          <rect x="14" y="3" width="7" height="5" rx="1" />
+          <rect x="14" y="12" width="7" height="9" rx="1" />
+          <rect x="3" y="16" width="7" height="5" rx="1" />
+        </svg>
+        Visão Geral
+      </button>
+      <button type="button" class="dash-tab" role="tab" aria-selected="false" data-tab="profissionais" aria-controls="painel-profissionais">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+        Profissionais
+      </button>
+      <button type="button" class="dash-tab" role="tab" aria-selected="false" data-tab="campanhas" aria-controls="painel-campanhas">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" />
+          <rect x="14" y="3" width="7" height="7" />
+          <rect x="3" y="14" width="7" height="7" />
+          <path d="M14 14h3v3h-3zM17 17h4v4h-4zM14 20h2" />
+        </svg>
+        Campanhas &amp; QR Code
+      </button>
+      <button type="button" class="dash-tab" role="tab" aria-selected="false" data-tab="configuracoes" aria-controls="painel-configuracoes">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        </svg>
+        Configurações &amp; Equipe
+      </button>
+    </nav>
+
+    <!-- ======================================================================
+         ABA 1: VISÃO GERAL
+         ====================================================================== -->
+    <section id="painel-visao-geral" class="dash-painel animar-entrada" role="tabpanel">
+      <!-- Grade de Indicadores (KPIs) -->
+      <section aria-label="Indicadores de desempenho">
+        <div class="kpi-grid">
+          <article class="card kpi-card kpi-destaque-azul">
+            <div class="kpi-cabecalho">
+              <div class="kpi-titulo-grupo">
+                <span class="kpi-icone azul" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M3 3v18h18" />
+                    <path d="m19 9-5 5-4-4-3 3" />
+                  </svg>
+                </span>
+                <span class="kpi-rotulo">Índice NPS (Escala 1–5)</span>
+              </div>
+              <span id="kpi-nps-zona" class="badge badge-neutro">--</span>
+            </div>
+            <div id="kpi-nps-valor" class="kpi-valor tabular">--</div>
+            <div class="kpi-rodape tabular">
+              <span>Promotores (4–5): <strong id="kpi-promotores">0%</strong></span>
+              <span>Detratores (1–3): <strong id="kpi-detratores">0%</strong></span>
+            </div>
+          </article>
+
+          <article class="card kpi-card kpi-destaque-ambar">
+            <div class="kpi-cabecalho">
+              <div class="kpi-titulo-grupo">
+                <span class="kpi-icone ambar" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l7.1-1.01L12 2z" />
+                  </svg>
+                </span>
+                <span class="kpi-rotulo">Nota Média Geral</span>
+              </div>
+            </div>
+            <div class="kpi-valor tabular">
+              <span id="kpi-nota-media">0,00</span><span class="kpi-unidade"> / 5,0</span>
+            </div>
+            <div class="kpi-rodape tabular">
+              <span>Total de avaliações coletadas: <strong id="kpi-total-avaliacoes">0</strong></span>
+            </div>
+          </article>
+
+          <article class="card kpi-card kpi-destaque-esmeralda">
+            <div class="kpi-cabecalho">
+              <div class="kpi-titulo-grupo">
+                <span class="kpi-icone esmeralda" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                  </svg>
+                </span>
+                <span class="kpi-rotulo">Ouvidoria Interna</span>
+              </div>
+              <span id="kpi-alerta-pendente" class="badge badge-neutro">Em dia</span>
+            </div>
+            <div id="kpi-pendentes" class="kpi-valor tabular">0</div>
+            <div class="kpi-rodape tabular">
+              <span>Pendentes de retorno</span>
+              <span>Resolvidas: <strong id="kpi-resolvidas">0</strong></span>
+            </div>
+          </article>
+
+          <article class="card kpi-card">
+            <div class="kpi-cabecalho">
+              <span class="kpi-rotulo">Distribuição das Notas</span>
+            </div>
+            <div id="distribuicao-lista" class="distribuicao-lista">
+              <!-- Preenchido via dashboard.js -->
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Gráficos e Desempenhos (SVG/CSS puro, 100% offline) -->
+      <section class="analytics-grid" aria-label="Análise visual">
+        <article class="card">
+          <div class="card-cabecalho-inline">
+            <div>
+              <h2 class="card-titulo">Evolução dos Últimos 7 Dias</h2>
+              <p class="card-subtitulo">Comparativo diário entre promotores (4–5★) e detratores (1–3★).</p>
+            </div>
+            <div class="legenda-grafico">
+              <span class="legenda-item"><i class="dot dot-promotor"></i>Promotores</span>
+              <span class="legenda-item"><i class="dot dot-detrator"></i>Detratores</span>
+            </div>
           </div>
-          <div id="kpi-nps-valor" class="kpi-valor tabular">--</div>
-          <div class="kpi-rodape tabular">
-            <span>Promotores (4–5): <strong id="kpi-promotores">0%</strong></span>
-            <span>Detratores (1–3): <strong id="kpi-detratores">0%</strong></span>
+          <div id="grafico-evolucao" class="grafico-evolucao-box"></div>
+        </article>
+
+        <article class="card">
+          <h2 class="card-titulo">Desempenho por Profissional</h2>
+          <p class="card-subtitulo">Nota média e volume de avaliações atribuídas.</p>
+          <div id="lista-desempenho-profissionais" class="ranking-lista"></div>
+        </article>
+
+        <article class="card">
+          <h2 class="card-titulo">Por Canal / Campanha</h2>
+          <p class="card-subtitulo">Origem das avaliações coletadas por ponto de contato.</p>
+          <div id="lista-desempenho-campanhas" class="ranking-lista"></div>
+        </article>
+      </section>
+
+      <!-- Grade Principal: Ouvidoria + Gerador WhatsApp -->
+      <section class="conteudo-grid">
+        <article class="card painel-tabela">
+          <div class="secao-cabecalho">
+            <div>
+              <h2 class="card-titulo">Feedbacks Negativos (Notas 1 a 3)</h2>
+              <p class="card-subtitulo">
+                Manifestações retidas internamente para reversão pelo gestor antes de exposição pública.
+              </p>
+            </div>
+
+            <div class="filtros-grupo" role="tablist" aria-label="Filtrar feedbacks por status">
+              <button class="filtro-btn ativo" type="button" data-status="PENDENTE">Pendentes</button>
+              <button class="filtro-btn" type="button" data-status="RESOLVIDO">Resolvidos</button>
+              <button class="filtro-btn" type="button" data-status="TODOS">Todos</button>
+              <button id="btn-atualizar" class="btn btn-secondary btn-sm" type="button">Atualizar</button>
+            </div>
+          </div>
+
+          <div class="barra-busca-filtros">
+            <div class="busca-input-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <input
+                class="input"
+                type="search"
+                id="filtro-busca"
+                placeholder="Buscar por cliente, telefone ou relato..."
+                aria-label="Buscar feedbacks"
+              />
+            </div>
+
+            <select id="filtro-profissional" class="select filtro-prof-select" aria-label="Filtrar por profissional">
+              <option value="">Todos os profissionais</option>
+            </select>
+          </div>
+
+          <div class="tabela-wrapper">
+            <table class="tabela">
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Nota</th>
+                  <th>Cliente / Contato</th>
+                  <th>Relato Interno</th>
+                  <th>Origem</th>
+                  <th>Status</th>
+                  <th>Ação</th>
+                </tr>
+              </thead>
+              <tbody id="tabela-negativas-body">
+                <tr>
+                  <td colspan="7" class="tabela-vazia">Carregando avaliações negativas...</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </article>
 
-        <article class="card kpi-card">
-          <div class="kpi-cabecalho">
-            <span class="kpi-rotulo">Nota Média Geral</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#D97706" aria-hidden="true">
-              <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l7.1-1.01L12 2z" />
-            </svg>
-          </div>
-          <div class="kpi-valor tabular">
-            <span id="kpi-nota-media">0,00</span><span class="kpi-unidade"> / 5,0</span>
-          </div>
-          <div class="kpi-rodape tabular">
-            <span>Total de avaliações coletadas: <strong id="kpi-total-avaliacoes">0</strong></span>
-          </div>
+        <aside class="card painel-whatsapp">
+          <h2 class="card-titulo">Disparo Pós-Atendimento (WhatsApp)</h2>
+          <p class="card-subtitulo">
+            Gere um link personalizado convidando o cliente a avaliar o atendimento recebido.
+          </p>
+
+          <form id="form-whatsapp" class="whatsapp-form" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="wa-campanha">Campanha de origem</label>
+              <select id="wa-campanha" class="select">
+                <option value="whatsapp-pos-consulta">Padrão (whatsapp-pos-consulta)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="wa-nome">Nome do cliente</label>
+              <input class="input" type="text" id="wa-nome" placeholder="Ex.: Maria Clara" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="wa-telefone">WhatsApp com DDD</label>
+              <input
+                class="input tabular"
+                type="tel"
+                id="wa-telefone"
+                placeholder="(11) 99999-8888"
+                inputmode="numeric"
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="wa-mensagem">Mensagem sugerida</label>
+              <textarea class="textarea" id="wa-mensagem" rows="3"></textarea>
+              <span class="form-ajuda">
+                O link da página de avaliação é incluído automaticamente ao final da mensagem.
+              </span>
+            </div>
+
+            <div class="whatsapp-acoes">
+              <a
+                id="btn-abrir-whatsapp"
+                class="btn btn-primary"
+                href="#"
+                target="_blank"
+                rel="noopener"
+              >
+                Abrir no WhatsApp
+              </a>
+              <button id="btn-copiar-link" class="btn btn-secondary" type="button">
+                Copiar Link de Avaliação
+              </button>
+            </div>
+
+            <div id="wa-feedback" class="alert alert-sucesso oculto" role="status"></div>
+
+            <div class="link-preview">
+              <span class="link-preview-rotulo">URL pública da campanha:</span>
+              <code id="wa-url-publica">--</code>
+            </div>
+          </form>
+        </aside>
+      </section>
+    </section>
+
+    <!-- ======================================================================
+         ABA 2: PROFISSIONAIS
+         ====================================================================== -->
+    <section id="painel-profissionais" class="dash-painel oculto animar-entrada" role="tabpanel">
+      <div class="aba-split">
+        <article class="card">
+          <h2 id="prof-form-titulo" class="card-titulo">Cadastrar Profissional</h2>
+          <p class="card-subtitulo">
+            Profissionais ativos aparecem para seleção na tela pública de avaliação.
+          </p>
+
+          <form id="form-profissional" class="aba-form" novalidate>
+            <input type="hidden" id="prof-id-edicao" value="" />
+            <div class="form-group">
+              <label class="form-label" for="prof-nome">Nome completo *</label>
+              <input class="input" type="text" id="prof-nome" placeholder="Ex.: Dr. Lucas Almeida" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="prof-cargo">Cargo / Especialidade</label>
+              <input class="input" type="text" id="prof-cargo" placeholder="Ex.: Ortodontia" />
+            </div>
+
+            <label class="checkbox-linha">
+              <input type="checkbox" id="prof-ativo" checked />
+              <span>Profissional ativo para receber avaliações</span>
+            </label>
+
+            <div class="form-acoes-linha">
+              <button id="btn-criar-profissional" class="btn btn-primary" type="submit">
+                Salvar Profissional
+              </button>
+              <button id="btn-cancelar-prof" class="btn btn-secondary oculto" type="button">
+                Cancelar Edição
+              </button>
+            </div>
+          </form>
         </article>
 
-        <article class="card kpi-card">
-          <div class="kpi-cabecalho">
-            <span class="kpi-rotulo">Ouvidoria Interna</span>
-            <span id="kpi-alerta-pendente" class="badge badge-neutro">Em dia</span>
+        <article class="card">
+          <div class="secao-cabecalho">
+            <div>
+              <h2 class="card-titulo">Equipe de Atendimento</h2>
+              <p class="card-subtitulo">Gerencie os profissionais vinculados à sua empresa.</p>
+            </div>
+            <span id="contador-profissionais" class="badge badge-info">0 cadastrado(s)</span>
           </div>
-          <div id="kpi-pendentes" class="kpi-valor tabular">0</div>
-          <div class="kpi-rodape tabular">
-            <span>Pendentes de retorno</span>
-            <span>Resolvidas: <strong id="kpi-resolvidas">0</strong></span>
-          </div>
-        </article>
 
-        <article class="card kpi-card">
-          <div class="kpi-cabecalho">
-            <span class="kpi-rotulo">Distribuição das Notas</span>
-          </div>
-          <div id="distribuicao-lista" class="distribuicao-lista">
-            <!-- Preenchido via dashboard.js -->
+          <div class="tabela-wrapper">
+            <table class="tabela">
+              <thead>
+                <tr>
+                  <th>Profissional</th>
+                  <th>Especialidade</th>
+                  <th>Status</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="tabela-profissionais-body">
+                <tr>
+                  <td colspan="4" class="tabela-vazia">Carregando profissionais...</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Grade Principal: Ouvidoria (esquerda/topo) + Gerador WhatsApp (direita/lateral) -->
-    <section class="conteudo-grid">
-      <article class="card painel-tabela">
-        <div class="secao-cabecalho">
-          <div>
-            <h2 class="card-titulo">Feedbacks Negativos (Notas 1 a 3)</h2>
-            <p class="card-subtitulo">
-              Manifestações retidas internamente para reversão pelo gestor antes de exposição pública.
-            </p>
-          </div>
+    <!-- ======================================================================
+         ABA 3: CAMPANHAS & QR CODE
+         ====================================================================== -->
+    <section id="painel-campanhas" class="dash-painel oculto animar-entrada" role="tabpanel">
+      <div class="aba-split">
+        <article class="card">
+          <h2 class="card-titulo">Nova Campanha de Coleta</h2>
+          <p class="card-subtitulo">
+            Crie pontos de captura (balcão, totem, WhatsApp) com rastreamento e QR Code próprio.
+          </p>
 
-          <div class="filtros-grupo" role="tablist" aria-label="Filtrar feedbacks por status">
-            <button class="filtro-btn ativo" type="button" data-status="PENDENTE">Pendentes</button>
-            <button class="filtro-btn" type="button" data-status="RESOLVIDO">Resolvidos</button>
-            <button class="filtro-btn" type="button" data-status="TODOS">Todos</button>
-            <button id="btn-atualizar" class="btn btn-secondary btn-sm" type="button">Atualizar</button>
-          </div>
-        </div>
+          <form id="form-campanha" class="aba-form" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="camp-titulo">Título da campanha *</label>
+              <input class="input" type="text" id="camp-titulo" placeholder="Ex.: QR Code Recepção Principal" required />
+            </div>
 
-        <div class="tabela-wrapper">
-          <table class="tabela">
-            <thead>
-              <tr>
-                <th>Data</th>
-                <th>Nota</th>
-                <th>Cliente / Contato</th>
-                <th>Relato Interno</th>
-                <th>Origem</th>
-                <th>Status</th>
-                <th>Ação</th>
-              </tr>
-            </thead>
-            <tbody id="tabela-negativas-body">
-              <tr>
-                <td colspan="7" class="tabela-vazia">Carregando avaliações negativas...</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </article>
+            <div class="form-group">
+              <label class="form-label" for="camp-canal">Canal *</label>
+              <select id="camp-canal" class="select">
+                <option value="QRCODE">QRCODE</option>
+                <option value="WHATSAPP">WHATSAPP</option>
+                <option value="TOTEM">TOTEM</option>
+                <option value="LINK_WEB">LINK_WEB</option>
+              </select>
+            </div>
 
-      <aside class="card painel-whatsapp">
-        <h2 class="card-titulo">Disparo Pós-Atendimento (WhatsApp)</h2>
-        <p class="card-subtitulo">
-          Gere um link personalizado convidando o cliente a avaliar o atendimento recebido.
-        </p>
+            <div class="form-group">
+              <label class="form-label" for="camp-slug">Código slug (opcional)</label>
+              <input class="input" type="text" id="camp-slug" placeholder="Ex.: qrcode-recepcao (gerado automaticamente se vazio)" />
+            </div>
 
-        <form id="form-whatsapp" class="whatsapp-form" novalidate>
-          <div class="form-group">
-            <label class="form-label" for="wa-nome">Nome do cliente</label>
-            <input class="input" type="text" id="wa-nome" placeholder="Ex.: Maria Clara" />
-          </div>
+            <label class="checkbox-linha">
+              <input type="checkbox" id="camp-ativa" checked />
+              <span>Campanha ativa imediatamente</span>
+            </label>
 
-          <div class="form-group">
-            <label class="form-label" for="wa-telefone">WhatsApp com DDD</label>
-            <input
-              class="input"
-              type="tel"
-              id="wa-telefone"
-              placeholder="(11) 99999-8888"
-              inputmode="numeric"
-            />
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="wa-mensagem">Mensagem sugerida</label>
-            <textarea class="textarea" id="wa-mensagem" rows="4"></textarea>
-            <span class="form-ajuda">
-              O link da página de avaliação é incluído automaticamente ao final da mensagem.
-            </span>
-          </div>
-
-          <div class="whatsapp-acoes">
-            <a
-              id="btn-abrir-whatsapp"
-              class="btn btn-primary"
-              href="#"
-              target="_blank"
-              rel="noopener"
-            >
-              Abrir no WhatsApp
-            </a>
-            <button id="btn-copiar-link" class="btn btn-secondary" type="button">
-              Copiar Link de Avaliação
+            <button id="btn-criar-campanha" class="btn btn-primary" type="submit">
+              Criar Campanha
             </button>
+          </form>
+        </article>
+
+        <article class="card">
+          <div class="secao-cabecalho">
+            <div>
+              <h2 class="card-titulo">Campanhas e QR Codes</h2>
+              <p class="card-subtitulo">Copie links diretos ou gere QR Codes prontos para impressão.</p>
+            </div>
+            <span id="contador-campanhas" class="badge badge-info">0 campanha(s)</span>
           </div>
 
-          <div id="wa-feedback" class="alert alert-sucesso oculto" role="status"></div>
-
-          <div class="link-preview">
-            <span class="link-preview-rotulo">URL pública da campanha:</span>
-            <code id="wa-url-publica">--</code>
+          <div id="lista-campanhas" class="campanhas-grid">
+            <div class="tabela-vazia">Carregando campanhas...</div>
           </div>
-        </form>
-      </aside>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ABA 4: CONFIGURAÇÕES & EQUIPE
+         ====================================================================== -->
+    <section id="painel-configuracoes" class="dash-painel oculto animar-entrada" role="tabpanel">
+      <div class="aba-split-igual">
+        <article class="card">
+          <h2 class="card-titulo">Dados da Empresa &amp; Link do Google</h2>
+          <p class="card-subtitulo">
+            Atualize o nome fantasia, endereço e o destino de redirecionamento dos promotores (4–5★).
+          </p>
+
+          <div id="aviso-permissao-config" class="alert alert-aviso oculto" style="margin-top: 12px;">
+            Apenas usuários com perfil <strong>ADMIN</strong> podem alterar as configurações da empresa.
+          </div>
+
+          <form id="form-empresa" class="aba-form" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="cfg-nome-fantasia">Nome fantasia *</label>
+              <input class="input" type="text" id="cfg-nome-fantasia" required />
+            </div>
+
+            <div class="cfg-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="cfg-cnpj">CNPJ</label>
+                <input class="input tabular" type="text" id="cfg-cnpj" readonly />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="cfg-cep">CEP</label>
+                <div class="input-acao">
+                  <input class="input tabular" type="text" id="cfg-cep" placeholder="00000-000" maxlength="9" />
+                  <button id="btn-cfg-cep" type="button" class="btn btn-secondary btn-sm">Buscar</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="cfg-google-link">Link do Google Meu Negócio *</label>
+              <input class="input" type="url" id="cfg-google-link" required />
+              <span class="form-ajuda">
+                Todos os clientes que avaliarem com 4 ou 5 estrelas serão redirecionados para este endereço.
+              </span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="cfg-logradouro">Logradouro</label>
+              <input class="input" type="text" id="cfg-logradouro" />
+            </div>
+
+            <div class="cfg-grid-cidade">
+              <div class="form-group">
+                <label class="form-label" for="cfg-cidade">Cidade</label>
+                <input class="input" type="text" id="cfg-cidade" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="cfg-uf">UF</label>
+                <input class="input" type="text" id="cfg-uf" maxlength="2" />
+              </div>
+            </div>
+
+            <button id="btn-salvar-empresa" class="btn btn-primary" type="submit">
+              Salvar Configurações da Empresa
+            </button>
+          </form>
+        </article>
+
+        <article class="card">
+          <h2 class="card-titulo">Usuários e Permissões</h2>
+          <p class="card-subtitulo">
+            Adicione recepcionistas ou gestores para operar o painel e o app Totem.
+          </p>
+
+          <form id="form-usuario" class="aba-form" novalidate>
+            <div class="cfg-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="usr-nome">Nome *</label>
+                <input class="input" type="text" id="usr-nome" placeholder="Ex.: Ana Paula" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="usr-perfil">Perfil *</label>
+                <select id="usr-perfil" class="select">
+                  <option value="RECEPCAO">RECEPCAO</option>
+                  <option value="ADMIN">ADMIN</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="cfg-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="usr-email">E-mail *</label>
+                <input class="input" type="email" id="usr-email" placeholder="ana@empresa.com.br" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="usr-senha">Senha *</label>
+                <input class="input" type="password" id="usr-senha" placeholder="Mínimo 6 caracteres" minlength="6" required />
+              </div>
+            </div>
+
+            <button id="btn-criar-usuario" class="btn btn-primary" type="submit">
+              Adicionar Usuário
+            </button>
+          </form>
+
+          <div class="tabela-wrapper" style="margin-top: 18px;">
+            <table class="tabela">
+              <thead>
+                <tr>
+                  <th>Usuário</th>
+                  <th>Perfil</th>
+                  <th>Ação</th>
+                </tr>
+              </thead>
+              <tbody id="tabela-usuarios-body">
+                <tr>
+                  <td colspan="3" class="tabela-vazia">Carregando usuários...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
     </section>
   </main>
 
+  <!-- Modal Offline de QR Code -->
+  <div id="modal-qrcode" class="modal-backdrop oculto" role="dialog" aria-modal="true" aria-labelledby="qr-modal-titulo">
+    <div class="card modal-card">
+      <div class="modal-cabecalho">
+        <div>
+          <h3 id="qr-modal-titulo" class="card-titulo">QR Code da Campanha</h3>
+          <p id="qr-modal-subtitulo" class="card-subtitulo">--</p>
+        </div>
+        <button id="btn-qr-fechar" type="button" class="btn btn-secondary btn-sm" aria-label="Fechar modal">
+          Fechar
+        </button>
+      </div>
+
+      <div id="qr-svg-container" class="qr-box"></div>
+
+      <div class="link-preview" style="margin-bottom: 14px;">
+        <span class="link-preview-rotulo">URL codificada:</span>
+        <code id="qr-modal-url">--</code>
+      </div>
+
+      <div class="modal-acoes">
+        <button id="btn-qr-baixar-png" type="button" class="btn btn-primary btn-sm">
+          Baixar PNG
+        </button>
+        <button id="btn-qr-baixar-svg" type="button" class="btn btn-secondary btn-sm">
+          Baixar SVG
+        </button>
+        <button id="btn-qr-imprimir" type="button" class="btn btn-secondary btn-sm">
+          Imprimir Cartaz
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script src="js/api.js"></script>
+  <script src="js/qrcode.js"></script>
   <script src="js/dashboard.js"></script>
 </body>
 </html>

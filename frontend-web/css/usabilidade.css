@@ -1,11 +1,11 @@
 /* ============================================================================
    Estilos da Pesquisa de Usabilidade (usabilidade.html)
-   Segue exatamente o design sóbrio e corporativo definido em base.css
+   Harmonizados com o design system de base.css
    ============================================================================ */
 
 .usab-main {
   padding-top: 24px;
-  padding-bottom: 44px;
+  padding-bottom: 48px;
   display: grid;
   gap: 20px;
 }
@@ -38,7 +38,7 @@
 .escala-item {
   border: 1px solid var(--cor-borda);
   border-radius: var(--raio-padrao);
-  padding: 12px 14px;
+  padding: 13px 15px;
   background-color: var(--cor-superficie-alt);
 }
 
@@ -61,24 +61,27 @@
   align-items: center;
   justify-content: center;
   gap: 2px;
-  padding: 8px 6px;
-  border: 1px solid var(--cor-borda);
+  padding: 9px 6px;
+  border: 1px solid var(--cor-borda-forte);
   border-radius: var(--raio-padrao);
   background-color: var(--cor-superficie);
   color: var(--cor-texto);
   cursor: pointer;
   font-family: inherit;
-  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  transition: all var(--transicao-padrao);
 }
 
 .escala-btn:hover {
   border-color: var(--cor-primaria);
+  transform: translateY(-1px);
+  box-shadow: var(--sombra-xs);
 }
 
 .escala-btn.ativa {
-  background-color: var(--cor-primaria);
+  background: linear-gradient(135deg, var(--cor-primaria) 0%, var(--cor-indigo) 100%);
   border-color: var(--cor-primaria);
   color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
 }
 
 .escala-num {
@@ -88,7 +91,7 @@
 
 .escala-rotulo {
   font-size: 10.5px;
-  opacity: 0.85;
+  opacity: 0.9;
 }
 
 /* Painel lateral de Resumo */
@@ -116,7 +119,7 @@
 
 .usab-kpi-valor {
   font-size: 21px;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--cor-texto);
 }
 
@@ -141,16 +144,16 @@
 
 .usab-barra-trilha {
   height: 9px;
-  background-color: #E5E7EB;
-  border-radius: 4px;
+  background-color: #E2E8F0;
+  border-radius: 999px;
   overflow: hidden;
 }
 
 .usab-barra-preenchida {
   height: 100%;
-  background-color: var(--cor-primaria);
-  border-radius: 4px;
-  transition: width 0.2s ease;
+  background: linear-gradient(90deg, var(--cor-primaria), var(--cor-indigo));
+  border-radius: 999px;
+  transition: width 0.35s ease;
 }
 
 .usab-acoes-resumo {
@@ -198,7 +201,7 @@
   padding: 20px 12px;
   font-size: 13px;
   color: var(--cor-texto-suave);
-  border: 1px dashed var(--cor-borda);
+  border: 1px dashed var(--cor-borda-forte);
   border-radius: var(--raio-padrao);
 }
 

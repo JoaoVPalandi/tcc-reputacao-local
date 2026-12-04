@@ -2,6 +2,7 @@ from datetime import datetime, timedelta
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import text
 
 from app.database import Base, SessionLocal, engine
 from app.model.avaliacao import AvaliacaoModel
@@ -16,8 +17,61 @@ from app.route.empresa import empresa
 from app.route.profissional import profissional
 from app.route.usuario import usuario
 
-# Cria as 5 tabelas no banco (MySQL ou fallback SQLite local)
+# Cria as 5 tabelas no banco local SQLite
 Base.metadata.create_all(bind=engine)
+
+
+def _garantir_schema_sqlite_campanhas() -> None:
+    """Migra constraint antiga UNIQUE(codigo_slug) para UNIQUE(id_empresa, codigo_slug) em bancos existentes."""
+    with engine.connect() as conn:
+        row = conn.execute(
+            text("SELECT sql FROM sqlite_master WHERE type='table' AND name='campanhas_coleta'")
+        ).fetchone()
+        if not row or not row[0]:
+            return
+        sql_tabela = row[0]
+        if "uq_campanha_empresa_slug" in sql_tabela or "UNIQUE (codigo_slug)" not in sql_tabela:
+            return
+
+    raw_conn = engine.raw_connection()
+    try:
+        cursor = raw_conn.cursor()
+        cursor.execute("PRAGMA foreign_keys=OFF")
+        cursor.execute("BEGIN")
+        cursor.execute(
+            """
+            CREATE TABLE campanhas_coleta_nova (
+                id_campanha INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+                id_empresa INTEGER NOT NULL,
+                titulo VARCHAR(120) NOT NULL,
+                canal VARCHAR(20),
+                codigo_slug VARCHAR(60) NOT NULL,
+                ativa BOOLEAN,
+                criado_em DATETIME,
+                FOREIGN KEY(id_empresa) REFERENCES empresas (id_empresa) ON DELETE CASCADE,
+                CONSTRAINT uq_campanha_empresa_slug UNIQUE (id_empresa, codigo_slug)
+            )
+            """
+        )
+        cursor.execute(
+            """
+            INSERT INTO campanhas_coleta_nova (id_campanha, id_empresa, titulo, canal, codigo_slug, ativa, criado_em)
+            SELECT id_campanha, id_empresa, titulo, canal, codigo_slug, ativa, criado_em FROM campanhas_coleta
+            """
+        )
+        cursor.execute("DROP TABLE campanhas_coleta")
+        cursor.execute("ALTER TABLE campanhas_coleta_nova RENAME TO campanhas_coleta")
+        cursor.execute("COMMIT")
+        cursor.execute("PRAGMA foreign_keys=ON")
+        cursor.close()
+    except Exception:
+        raw_conn.rollback()
+        raise
+    finally:
+        raw_conn.close()
+
+
+_garantir_schema_sqlite_campanhas()
 
 
 def criar_dados_iniciais() -> None:

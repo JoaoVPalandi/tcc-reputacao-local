@@ -6,13 +6,20 @@ __pycache__/
 venv/
 env/
 
-# Banco local de fallback e variáveis de ambiente
+# Banco de dados SQLite local, arquivos auxiliares WAL/journal e variáveis de ambiente
 *.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
 .env
 backend/.env
+!.env.example
 
-# Logs e arquivos de sistema
+# Logs e arquivos temporários / sistema
 *.log
+*.tmp
 .DS_Store
 Thumbs.db
 desktop.ini

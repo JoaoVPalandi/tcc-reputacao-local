@@ -64,18 +64,23 @@ def main() -> None:
     os.chdir(RAIZ)
 
     if os.environ.get("RUN_MAIN") != "true":
+        from app.database import obter_caminho_sqlite
+
+        caminho_sqlite = obter_caminho_sqlite()
         iniciar_frontend_web()
 
-        print("\n" + "=" * 62)
-        print("  SISTEMA DE REPUTAÇÃO LOCAL INICIADO")
-        print("=" * 62)
-        print(f"  API FastAPI : http://127.0.0.1:{PORTA_API}")
-        print(f"  Swagger     : http://127.0.0.1:{PORTA_API}/docs")
-        print(f"  Painel Web  : http://127.0.0.1:{PORTA_WEB}/index.html")
-        print(f"  Avaliar Web : http://127.0.0.1:{PORTA_WEB}/avaliar.html?empresa=1")
-        print("  Login demo  : admin@sorrisopleno.com.br / admin123")
-        print("  App Android : abra app-android/ no Android Studio e dê Run")
-        print("=" * 62 + "\n")
+        print("\n" + "=" * 66)
+        print("  SISTEMA DE REPUTAÇÃO LOCAL INICIADO (100% SQLite Local)")
+        print("=" * 66)
+        print(f"  API FastAPI    : http://127.0.0.1:{PORTA_API}")
+        print(f"  Swagger (/docs): http://127.0.0.1:{PORTA_API}/docs")
+        print(f"  Painel Web     : http://127.0.0.1:{PORTA_WEB}/index.html")
+        print(f"  Avaliação Públ.: http://127.0.0.1:{PORTA_WEB}/avaliar.html?empresa=1")
+        print(f"  Usabilidade    : http://127.0.0.1:{PORTA_WEB}/usabilidade.html")
+        print(f"  Banco SQLite   : {caminho_sqlite}")
+        print("  Login demo     : admin@sorrisopleno.com.br / admin123")
+        print("  App Android    : abra app-android/ no Android Studio e dê Run")
+        print("=" * 66 + "\n")
 
     import uvicorn
 
@@ -84,6 +89,7 @@ def main() -> None:
         host="0.0.0.0",
         port=PORTA_API,
         reload=True,
+        reload_dirs=[str(RAIZ / "app")],
     )
 
 

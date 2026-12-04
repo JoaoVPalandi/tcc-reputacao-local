@@ -7,7 +7,7 @@ class UsuarioModel(Base):
     __tablename__ = "usuarios"
 
     id_usuario = Column(Integer, primary_key=True, autoincrement=True)
-    id_empresa = Column(Integer, ForeignKey("empresas.id_empresa"), nullable=False)
+    id_empresa = Column(Integer, ForeignKey("empresas.id_empresa", ondelete="CASCADE"), nullable=False)
     nome = Column(String(100), nullable=False)
     email = Column(String(150), nullable=False, unique=True)
     senha_hash = Column(String(255), nullable=False)

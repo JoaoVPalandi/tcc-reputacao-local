@@ -7,9 +7,9 @@ class AvaliacaoModel(Base):
     __tablename__ = "avaliacoes"
 
     id_avaliacao = Column(Integer, primary_key=True, autoincrement=True)
-    id_empresa = Column(Integer, ForeignKey("empresas.id_empresa"), nullable=False)
-    id_profissional = Column(Integer, ForeignKey("profissionais.id_profissional"), nullable=True)
-    id_campanha = Column(Integer, ForeignKey("campanhas_coleta.id_campanha"), nullable=True)
+    id_empresa = Column(Integer, ForeignKey("empresas.id_empresa", ondelete="CASCADE"), nullable=False)
+    id_profissional = Column(Integer, ForeignKey("profissionais.id_profissional", ondelete="SET NULL"), nullable=True)
+    id_campanha = Column(Integer, ForeignKey("campanhas_coleta.id_campanha", ondelete="SET NULL"), nullable=True)
     nome_cliente = Column(String(100), nullable=True)
     telefone_cliente = Column(String(20), nullable=True)
     nota = Column(Integer, nullable=False)

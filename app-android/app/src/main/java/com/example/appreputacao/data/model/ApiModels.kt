@@ -11,6 +11,22 @@ data class LoginRequest(
 )
 
 /**
+ * Payload de criação de conta enviado para POST /auth/registrar.
+ */
+data class RegistroContaRequest(
+    @SerializedName("nome_fantasia") val nomeFantasia: String,
+    @SerializedName("cnpj") val cnpj: String,
+    @SerializedName("link_google_review") val linkGoogleReview: String,
+    @SerializedName("cep") val cep: String? = null,
+    @SerializedName("logradouro") val logradouro: String? = null,
+    @SerializedName("cidade") val cidade: String? = null,
+    @SerializedName("uf") val uf: String? = null,
+    @SerializedName("admin_nome") val adminNome: String,
+    @SerializedName("admin_email") val adminEmail: String,
+    @SerializedName("admin_senha") val adminSenha: String
+)
+
+/**
  * Dados básicos do usuário logado e de sua empresa vinculada.
  */
 data class UsuarioResumo(

@@ -1,6 +1,7 @@
 package com.example.appreputacao.ui.screens
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,7 +18,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -29,13 +32,16 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -44,11 +50,14 @@ import com.example.appreputacao.data.model.AvaliacaoNegativaItem
 import com.example.appreputacao.data.model.MetricasEmpresaResponse
 import com.example.appreputacao.ui.theme.BorderGray
 import com.example.appreputacao.ui.theme.CanvasGray
+import com.example.appreputacao.ui.theme.EmeraldAccent
 import com.example.appreputacao.ui.theme.ErrorBg
 import com.example.appreputacao.ui.theme.ErrorBorder
 import com.example.appreputacao.ui.theme.ErrorText
 import com.example.appreputacao.ui.theme.NavyHeader
+import com.example.appreputacao.ui.theme.NavyHeaderAccent
 import com.example.appreputacao.ui.theme.PrimaryBlue
+import com.example.appreputacao.ui.theme.StarAmber
 import com.example.appreputacao.ui.theme.SuccessBg
 import com.example.appreputacao.ui.theme.SuccessBorder
 import com.example.appreputacao.ui.theme.SuccessText
@@ -71,24 +80,47 @@ fun GestorScreen(
     metricas: MetricasEmpresaResponse?,
     negativas: List<AvaliacaoNegativaItem>,
     filtroAtual: FiltroNegativas,
+    buscaTexto: String,
     carregando: Boolean,
     resolvendoId: Int?,
     erro: String?,
     onAtualizar: () -> Unit,
     onAlterarFiltro: (FiltroNegativas) -> Unit,
+    onAlterarBusca: (String) -> Unit,
     onMarcarResolvido: (Int) -> Unit,
     onIrParaTotem: () -> Unit,
     onSair: () -> Unit
 ) {
+    val negativasFiltradas = remember(negativas, buscaTexto) {
+        val termo = buscaTexto.trim().lowercase()
+        if (termo.isEmpty()) {
+            negativas
+        } else {
+            negativas.filter { item ->
+                listOfNotNull(
+                    item.nomeCliente,
+                    item.telefoneCliente,
+                    item.comentarioInterno,
+                    item.profissionalNome,
+                    item.campanhaTitulo
+                ).any { campo -> campo.lowercase().contains(termo) }
+            }
+        }
+    }
+
     Scaffold(
         containerColor = CanvasGray,
         topBar = {
-            Surface(color = NavyHeader, modifier = Modifier.fillMaxWidth()) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(Brush.horizontalGradient(listOf(NavyHeader, NavyHeaderAccent)))
+            ) {
                 Row(
                     modifier = Modifier
                         .statusBarsPadding()
                         .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 10.dp),
+                        .padding(horizontal = 16.dp, vertical = 12.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
@@ -96,12 +128,12 @@ fun GestorScreen(
                         Text(
                             text = nomeEmpresa.ifBlank { "Painel do Gestor" },
                             color = Color.White,
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.SemiBold
+                            fontSize = 17.sp,
+                            fontWeight = FontWeight.Bold
                         )
                         Text(
                             text = "Gestão: $nomeGestor",
-                            color = Color(0xFFCBD5E1),
+                            color = Color(0xFFDBEAFE),
                             fontSize = 12.sp
                         )
                     }
@@ -118,7 +150,7 @@ fun GestorScreen(
                             Text("Totem", color = Color.White, fontWeight = FontWeight.SemiBold)
                         }
                         TextButton(onClick = onSair) {
-                            Text("Sair", color = Color(0xFFCBD5E1))
+                            Text("Sair", color = Color(0xFFDBEAFE))
                         }
                     }
                 }
@@ -175,13 +207,55 @@ fun GestorScreen(
             }
 
             item {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(
-                        text = "Feedbacks Negativos (Notas 1 a 3)",
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = TextPrimary
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "Feedbacks Negativos (Notas 1 a 3)",
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = TextPrimary
+                        )
+                        if (negativas.isNotEmpty()) {
+                            Text(
+                                text = "${negativasFiltradas.size} item(ns)",
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = TextMuted
+                            )
+                        }
+                    }
+
+                    OutlinedTextField(
+                        value = buscaTexto,
+                        onValueChange = onAlterarBusca,
+                        placeholder = { Text("Buscar por nome, telefone ou comentário...", fontSize = 13.5.sp) },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Icons.Filled.Search,
+                                contentDescription = "Buscar",
+                                tint = TextMuted
+                            )
+                        },
+                        trailingIcon = {
+                            if (buscaTexto.isNotEmpty()) {
+                                IconButton(onClick = { onAlterarBusca("") }) {
+                                    Icon(
+                                        imageVector = Icons.Filled.Close,
+                                        contentDescription = "Limpar busca",
+                                        tint = TextMuted
+                                    )
+                                }
+                            }
+                        },
+                        singleLine = true,
+                        shape = RoundedCornerShape(10.dp),
+                        modifier = Modifier.fillMaxWidth()
                     )
+
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -191,7 +265,7 @@ fun GestorScreen(
                                 selected = filtro == filtroAtual,
                                 onClick = { onAlterarFiltro(filtro) },
                                 label = { Text(filtro.rotulo, fontSize = 13.sp) },
-                                shape = RoundedCornerShape(4.dp),
+                                shape = RoundedCornerShape(8.dp),
                                 colors = FilterChipDefaults.filterChipColors(
                                     selectedContainerColor = NavyHeader,
                                     selectedLabelColor = Color.White
@@ -202,19 +276,22 @@ fun GestorScreen(
                 }
             }
 
-            if (!carregando && negativas.isEmpty()) {
+            if (!carregando && negativasFiltradas.isEmpty()) {
                 item {
                     Card(
-                        shape = RoundedCornerShape(6.dp),
+                        shape = RoundedCornerShape(10.dp),
                         colors = CardDefaults.cardColors(containerColor = SurfaceWhite),
                         border = BorderStroke(1.dp, BorderGray),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Text(
-                            text = if (filtroAtual == FiltroNegativas.PENDENTE) {
-                                "Nenhum feedback negativo pendente de tratativa."
-                            } else {
-                                "Nenhum registro encontrado para este filtro."
+                            text = when {
+                                buscaTexto.isNotBlank() ->
+                                    "Nenhum feedback encontrado para \"$buscaTexto\"."
+                                filtroAtual == FiltroNegativas.PENDENTE ->
+                                    "Nenhum feedback negativo pendente de tratativa."
+                                else ->
+                                    "Nenhum registro encontrado para este filtro."
                             },
                             color = TextSecondary,
                             fontSize = 14.sp,
@@ -224,7 +301,7 @@ fun GestorScreen(
                 }
             } else {
                 items(
-                    items = negativas,
+                    items = negativasFiltradas,
                     key = { it.idAvaliacao }
                 ) { item ->
                     CardFeedbackNegativo(
@@ -248,13 +325,14 @@ private fun SecaoMetricas(metricas: MetricasEmpresaResponse) {
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             KpiCard(
-                titulo = "Índice NPS (1–5)",
+                titulo = "Índice NPS",
                 valor = if (metricas.totalAvaliacoes > 0) {
                     formatarDecimalBr(metricas.nps, 1)
                 } else {
                     "--"
                 },
-                rodape = "Prom. ${formatarDecimalBr(metricas.percentualPromotores, 1)}% | Detr. ${formatarDecimalBr(metricas.percentualDetratores, 1)}%",
+                rodape = "Prom. ${formatarDecimalBr(metricas.percentualPromotores, 1)}% • Detr. ${formatarDecimalBr(metricas.percentualDetratores, 1)}%",
+                accentColor = PrimaryBlue,
                 badgeTexto = zona.texto,
                 badgeBg = zona.bg,
                 badgeBorder = zona.border,
@@ -266,6 +344,7 @@ private fun SecaoMetricas(metricas: MetricasEmpresaResponse) {
                 titulo = "Nota Média",
                 valor = "${formatarDecimalBr(metricas.notaMedia, 2)} / 5",
                 rodape = "${metricas.totalAvaliacoes} avaliação(ões)",
+                accentColor = StarAmber,
                 modifier = Modifier.weight(1f)
             )
         }
@@ -279,6 +358,7 @@ private fun SecaoMetricas(metricas: MetricasEmpresaResponse) {
                 titulo = "Pendentes",
                 valor = metricas.pendentesTratativa.toString(),
                 rodape = "Resolvidas: ${metricas.resolvidasTratativa}",
+                accentColor = if (temPendente) ErrorText else EmeraldAccent,
                 badgeTexto = if (temPendente) "Atenção" else "Em dia",
                 badgeBg = if (temPendente) ErrorBg else SuccessBg,
                 badgeBorder = if (temPendente) ErrorBorder else SuccessBorder,
@@ -289,7 +369,8 @@ private fun SecaoMetricas(metricas: MetricasEmpresaResponse) {
             KpiCard(
                 titulo = "Triagem Geral",
                 valor = "${metricas.totalPromotores} / ${metricas.totalDetratores}",
-                rodape = "Promotores (4–5) / Detratores (1–3)",
+                rodape = "Promotores / Detratores",
+                accentColor = NavyHeaderAccent,
                 modifier = Modifier.weight(1f)
             )
         }
@@ -301,6 +382,7 @@ private fun KpiCard(
     titulo: String,
     valor: String,
     rodape: String,
+    accentColor: Color,
     modifier: Modifier = Modifier,
     badgeTexto: String? = null,
     badgeBg: Color = SurfaceAlt,
@@ -309,54 +391,63 @@ private fun KpiCard(
 ) {
     Card(
         modifier = modifier,
-        shape = RoundedCornerShape(6.dp),
+        shape = RoundedCornerShape(10.dp),
         colors = CardDefaults.cardColors(containerColor = SurfaceWhite),
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
         border = BorderStroke(1.dp, BorderGray)
     ) {
-        Column(
-            modifier = Modifier.padding(14.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+        Column(modifier = Modifier.fillMaxWidth()) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(3.dp)
+                    .background(accentColor)
+            )
+            Column(
+                modifier = Modifier.padding(14.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                Text(
-                    text = titulo,
-                    fontSize = 12.5.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = TextSecondary
-                )
-                if (!badgeTexto.isNullOrBlank()) {
-                    Surface(
-                        color = badgeBg,
-                        shape = RoundedCornerShape(4.dp),
-                        border = BorderStroke(1.dp, badgeBorder)
-                    ) {
-                        Text(
-                            text = badgeTexto,
-                            color = badgeText,
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
-                        )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = titulo,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = TextSecondary
+                    )
+                    if (!badgeTexto.isNullOrBlank()) {
+                        Surface(
+                            color = badgeBg,
+                            shape = RoundedCornerShape(50),
+                            border = BorderStroke(1.dp, badgeBorder)
+                        ) {
+                            Text(
+                                text = badgeTexto,
+                                color = badgeText,
+                                fontSize = 10.5.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
+                            )
+                        }
                     }
                 }
+
+                Text(
+                    text = valor,
+                    fontSize = 26.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = TextPrimary
+                )
+
+                Text(
+                    text = rodape,
+                    fontSize = 11.5.sp,
+                    color = TextMuted
+                )
             }
-
-            Text(
-                text = valor,
-                fontSize = 24.sp,
-                fontWeight = FontWeight.Bold,
-                color = TextPrimary
-            )
-
-            Text(
-                text = rodape,
-                fontSize = 11.5.sp,
-                color = TextMuted
-            )
         }
     }
 }

@@ -8,8 +8,12 @@ import androidx.compose.ui.graphics.Color
 private val LightColorScheme = lightColorScheme(
     primary = PrimaryBlue,
     onPrimary = Color.White,
-    secondary = NavyHeader,
+    primaryContainer = PrimaryBlueSoft,
+    onPrimaryContainer = NavyHeader,
+    secondary = EmeraldAccent,
     onSecondary = Color.White,
+    tertiary = StarAmber,
+    onTertiary = Color.White,
     background = CanvasGray,
     onBackground = TextPrimary,
     surface = SurfaceWhite,
