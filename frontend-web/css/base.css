@@ -190,15 +190,23 @@ a:hover {
 }
 
 .marca-icone {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border-radius: 9px;
-  background: linear-gradient(135deg, #3B82F6 0%, #4F46E5 100%);
+  background: #FFFFFF;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.4);
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
   flex-shrink: 0;
+}
+
+.marca-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .marca svg {

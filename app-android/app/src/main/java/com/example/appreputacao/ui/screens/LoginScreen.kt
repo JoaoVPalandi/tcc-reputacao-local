@@ -6,6 +6,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -53,12 +54,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.appreputacao.R
 import com.example.appreputacao.ui.theme.BorderGray
 import com.example.appreputacao.ui.theme.CanvasGray
 import com.example.appreputacao.ui.theme.EmeraldAccent
@@ -135,17 +139,15 @@ fun LoginScreen(
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     Surface(
-                        color = Color.White.copy(alpha = 0.14f),
+                        color = Color.White,
                         shape = RoundedCornerShape(10.dp),
-                        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.22f))
+                        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.25f))
                     ) {
-                        Icon(
-                            imageVector = Icons.Filled.Star,
-                            contentDescription = null,
-                            tint = StarAmber,
-                            modifier = Modifier
-                                .padding(9.dp)
-                                .size(22.dp)
+                        Image(
+                            painter = painterResource(id = R.drawable.logo_reputacao_local),
+                            contentDescription = "Logo Reputação Local",
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier.size(40.dp)
                         )
                     }
                     Column {
