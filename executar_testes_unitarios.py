@@ -67,8 +67,8 @@ class TestReputacaoLocalBackend(unittest.TestCase):
             total, media = conn_sql.execute(
                 "SELECT COUNT(*), ROUND(AVG(nota), 2) FROM avaliacoes"
             ).fetchone()
-            self.assertEqual(total, 10)
-            self.assertEqual(media, 3.7)
+            self.assertEqual(total, 20)
+            self.assertEqual(media, 4.1)
         finally:
             conn_sql.close()
 
@@ -179,20 +179,20 @@ class TestReputacaoLocalBackend(unittest.TestCase):
         )
         self.assertEqual(r_seed.status_code, 200, r_seed.text)
         m = r_seed.json()
-        self.assertEqual(m["total_avaliacoes"], 10)
-        self.assertEqual(m["nota_media"], 3.7)
-        self.assertEqual(m["total_promotores"], 6)
-        self.assertEqual(m["total_detratores"], 4)
-        self.assertEqual(m["percentual_promotores"], 60.0)
-        self.assertEqual(m["percentual_detratores"], 40.0)
-        self.assertEqual(m["nps"], 20.0)
+        self.assertEqual(m["total_avaliacoes"], 20)
+        self.assertEqual(m["nota_media"], 4.1)
+        self.assertEqual(m["total_promotores"], 15)
+        self.assertEqual(m["total_detratores"], 5)
+        self.assertEqual(m["percentual_promotores"], 75.0)
+        self.assertEqual(m["percentual_detratores"], 25.0)
+        self.assertEqual(m["nps"], 50.0)
         self.assertEqual(m["pendentes_tratativa"], 3)
-        self.assertEqual(m["resolvidas_tratativa"], 1)
+        self.assertEqual(m["resolvidas_tratativa"], 2)
         self.assertEqual(
             m["distribuicao_notas"],
-            {"nota_1": 1, "nota_2": 1, "nota_3": 2, "nota_4": 2, "nota_5": 4},
+            {"nota_1": 1, "nota_2": 1, "nota_3": 3, "nota_4": 5, "nota_5": 10},
         )
-        self.assertEqual(len(m["por_profissional"]), 3)
+        self.assertEqual(len(m["por_profissional"]), 4)
         self.assertEqual(len(m["por_campanha"]), 3)
         self.assertEqual(len(m["evolucao_diaria"]), 7)
         self.assertIn("data", m["evolucao_diaria"][0])
