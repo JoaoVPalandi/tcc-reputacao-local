@@ -1,0 +1,31 @@
+ROTEIRO DE APRESENTAÇÃO — REPUTAÇÃO LOCAL (TCC)
+
+Slide 1 — Capa (Reputação Local)
+Bom dia a todos. Nós somos o Grupo 6 — João Pedro, João Vitor Palandi e Pedro César — do curso de Análise e Desenvolvimento de Sistemas do SENAI. Hoje vamos apresentar o nosso TCC, o Reputação Local, um sistema de gestão de avaliações criado para ajudar negócios locais a transformar clientes satisfeitos em avaliações no Google e a resolver problemas no privado antes que virem reclamações públicas.
+
+Slide 2 — Por que escolhemos este projeto?
+Escolhemos desenvolver este projeto depois de pesquisar o dia a dia de clínicas, oficinas e comércios de bairro. Vimos que as estrelas no Google são essenciais para atrair novos clientes e colocar a empresa em uma posição melhor nas buscas. Só que, na prática, o cliente que sai satisfeito quase sempre esquece de avaliar — e muitos comércios também nem lembram de pedir. Já o cliente insatisfeito costuma ir direto reclamar no Google, antes mesmo de o dono saber que houve um problema.
+
+Slide 3 — O que as pesquisas mostram no Brasil
+Os números no Brasil mostram o tamanho desse impacto. Segundo a pesquisa Decisão Local 2025, da Harmo com o Reclame AQUI, 96% dos brasileiros leem avaliações no Google antes de escolher um comércio. 80% não confiam em empresas com nota abaixo de 4,1 estrelas, e 93% já desistiram de ir até uma loja por causa de comentários negativos no Google.
+
+Slide 4 — A decisão é rápida — e acontece no celular
+Além disso, tudo acontece muito rápido no celular. Dados do Google via BizIQ mostram que 76% das pessoas que procuram um negócio no celular visitam o local em até 24 horas. No Brasil, 77% já conversam com empresas pelo WhatsApp, segundo a Opinion Box. Mesmo assim, apenas 35% das pequenas e médias empresas mantêm seu perfil no Google ativo, segundo a BrightLocal. Ou seja: quem lembra de cuidar da própria reputação sai muito na frente dos concorrentes.
+
+Slide 5 — Nosso Projeto
+Foi pensando nisso que criamos o Reputação Local, de um jeito simples tanto para o cliente quanto para o dono do comércio. O pedido de avaliação acontece logo após o atendimento e o cliente responde em menos de 30 segundos, sem questionários longos — apenas escolhendo de 1 a 5 estrelas. Assim, o negócio consegue mais avaliações positivas para subir no Google e ainda ganha um canal privado para ouvir e resolver problemas antes que virem críticas públicas.
+
+Slide 6 — Como Funciona na Prática
+Na prática, o funcionamento é bem direto. Primeiro, logo depois do atendimento, o cliente escolhe de 1 a 5 estrelas pelo link enviado no WhatsApp ou no aparelho do balcão. Se ele der 4 ou 5 estrelas, significa que saiu satisfeito: o sistema agradece e leva o cliente direto para avaliar no Google, seja pelo link no celular ou por um QR Code na tela. Já se ele der 1, 2 ou 3 estrelas, abre um espaço privado para ele contar o que aconteceu, e essa mensagem vai direto para o gestor resolver rápido.
+
+Slide 7 — O que Entregamos
+Para atender o dia a dia do comércio, entregamos três partes integradas. No Painel Web do Gestor, o dono acompanha a nota média e a satisfação da empresa, vê as reclamações privadas para resolver em um clique e já gera a mensagem pronta para enviar no WhatsApp. Para o cliente no celular, temos a Página Rápida, leve e direta, que abre pelo link do WhatsApp. E no balcão da empresa, temos o Aplicativo Android, que funciona como um totem com 5 estrelas grandes, mostra o QR Code do Google na tela e tem proteção por senha para que nenhum cliente veja as mensagens privadas de outros clientes.
+
+Slide 8 — Tecnologias Utilizadas
+Para construir o sistema, utilizamos tecnologias atuais e bem conhecidas no mercado: HTML, CSS e JavaScript na parte do site; Python com FastAPI no servidor principal do sistema; SQLite como banco de dados; e Android com Kotlin no aplicativo de balcão.
+
+Slide 9 — Fontes das Pesquisas
+Todos os dados que trouxemos hoje vieram de pesquisas reais e recentes: Harmo com Reclame AQUI de 2025, BrightLocal de 2026, Opinion Box com o UOL para Marcas de 2026 e os dados de busca local do Google via BizIQ de 2026.
+
+Slide 10 — Sua reputação decide antes da porta abrir
+Para encerrar: 96% olham o Google, 80% exigem acima de 4,1 estrelas e 76% visitam o local em até 24 horas. Por isso, a sua reputação no Google decide a venda antes mesmo do cliente abrir a porta. O nosso projeto transforma cada bom atendimento em destaque no Google e cada problema em uma chance real de recuperar o cliente. Muito obrigado — e agora vamos mostrar o sistema funcionando na prática!
