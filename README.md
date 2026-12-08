@@ -26,9 +26,8 @@ tcc-reputação-local/
 │   ├── index.html                # Login e Criação de Conta (com busca automática de CEP via ViaCEP)
 │   ├── dashboard.html            # Painel do Gestor (Visão Geral, Profissionais, Campanhas & QR Code, Configurações)
 │   ├── avaliar.html              # Página pública de avaliação pós-atendimento (triagem 4-5★ vs 1-3★)
-│   ├── usabilidade.html          # Pesquisa de Usabilidade integrada ao sistema
-│   ├── css/                      # Folhas de estilo (base, auth, dashboard, avaliar, usabilidade)
-│   └── js/                       # Lógica cliente (api, auth, dashboard, avaliar, usabilidade, qrcode)
+│   ├── css/                      # Folhas de estilo (base, auth, dashboard, avaliar)
+│   └── js/                       # Lógica cliente (api, auth, dashboard, avaliar, qrcode)
 ├── app-android/                  # Aplicativo Android em Kotlin (Login/Cadastro, Modo Totem e Painel Gestor)
 ├── docs/                         # Documentação e plano de testes do TCC
 ├── app.py                        # Inicializador único (sobe API FastAPI :8000 + Front-end Web :5500)
@@ -53,9 +52,7 @@ tcc-reputação-local/
    * **Configurações & Equipe:** edição dinâmica dos dados da empresa e do `link_google_review` (`PUT /empresas/minha`), além da gestão de usuários (`ADMIN` / `ATENDENTE`).
 4. **Segurança e Isolamento Multi-Tenant:**
    * Todas as rotas administrativas exigem `Authorization: Bearer <token>` e validam o `id_empresa` (e perfil `ADMIN` quando aplicável), retornando `401`/`403` em acessos indevidos entre empresas.
-5. **Pesquisa de Usabilidade Integrada (`usabilidade.html`):**
-   * Formulário pós-teste em escala de 1 a 5 acoplado ao portal web para coleta de métricas de facilidade de uso, tempo de execução e autonomia dos participantes.
-6. **Aplicativo Android Nativo (`app-android/`):**
+5. **Aplicativo Android Nativo (`app-android/`):**
    * Vinculação por Login ou Criação de Conta, **Modo Totem** para balcão (com QR Code ZXing offline para notas 4–5 e ouvidoria para 1–3) e **Painel do Gestor** protegido por senha (LGPD) com busca rápida e baixa de pendências.
 
 ## Tabela de Rotas da API
@@ -117,7 +114,6 @@ tcc-reputação-local/
    * **API / Swagger:** `http://127.0.0.1:8000/docs`
    * **Painel Web (Login / Criar Conta):** `http://127.0.0.1:5500/index.html`
    * **Avaliação Pública:** `http://127.0.0.1:5500/avaliar.html?empresa=1`
-   * **Pesquisa de Usabilidade:** `http://127.0.0.1:5500/usabilidade.html`
    * **Login demo:** `admin@sorrisopleno.com.br` / `admin123`
    * **App Android:** abra a pasta `app-android/` no Android Studio e clique em **Run** (`▶`) (emulador aponta para `http://10.0.2.2:8000/`).
 

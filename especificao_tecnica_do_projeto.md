@@ -57,7 +57,6 @@ O sistema realiza a triagem inteligente de avaliações pós-atendimento:
   * **Campanhas & QR Code:** criação e gestão de campanhas, cópia da URL pública e geração/impressão local de **QR Code** (sem CDN externa).
   * **Configurações & Equipe:** edição dinâmica dos dados da empresa e do `link_google_review` (`PUT /empresas/minha`), além da gestão de usuários da empresa.
 * **Página Pública de Avaliação (`avaliar.html`):** Tela mobile-first com seleção de profissional, 5 estrelas interativas, redirecionamento com contagem regressiva para o Google (4–5★) ou formulário de ouvidoria interna com protocolo `#ID` (1–3★).
-* **Pesquisa de Usabilidade (`usabilidade.html`):** Formulário pós-teste integrado para coleta de tempo, autonomia e notas (1 a 5) por tarefa executada.
 
 ### 3.3. Módulo Mobile (`app-android/`, Kotlin + Jetpack Compose)
 * **Login / Cadastro (`LoginScreen.kt`):** Abas **Entrar** e **Criar Conta**, configuração da URL base da API (`http://10.0.2.2:8000/` no emulador ou IP local via Wi-Fi) e persistência de sessão em `SessionManager`.
